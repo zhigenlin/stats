@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 3 Generalised linear models: Plasma study | Statistics</title>
+  <meta name="description" content="Chapter 3 Generalised linear models: Plasma study | Statistics" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 3 Generalised linear models: Plasma study | Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 3 Generalised linear models: Plasma study | Statistics" />
+  
+  
+  
+
+<meta name="author" content="" />
+
+
+<meta name="date" content="2026-12-22" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="time-series-petrol-price.html"/>
+<link rel="next" href="log-linear-test-melanoma-data.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Stats</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Overview</a></li>
+<li class="chapter" data-level="2" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html"><i class="fa fa-check"></i><b>2</b> Time series: Petrol price</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#exploratory-data-analysis"><i class="fa fa-check"></i><b>2.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="2.2" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#converting-to-a-stationary-series"><i class="fa fa-check"></i><b>2.2</b> Converting to a stationary series</a></li>
+<li class="chapter" data-level="2.3" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#selecting-appropriate-arima-model"><i class="fa fa-check"></i><b>2.3</b> Selecting appropriate ARIMA model</a></li>
+<li class="chapter" data-level="2.4" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#choose-between-models-using-aic"><i class="fa fa-check"></i><b>2.4</b> Choose between models using AIC</a></li>
+<li class="chapter" data-level="2.5" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#diagnostic-tests-and-assessing-model-adequacy"><i class="fa fa-check"></i><b>2.5</b> Diagnostic tests and assessing model adequacy</a></li>
+<li class="chapter" data-level="2.6" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#references"><i class="fa fa-check"></i><b>2.6</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html"><i class="fa fa-check"></i><b>3</b> Generalised linear models: Plasma study</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-a-logarithmic-link-function"><i class="fa fa-check"></i><b>3.1</b> Gamma error distribution with a logarithmic link function</a></li>
+<li class="chapter" data-level="3.2" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#normal-error-distribution-with-an-identity-link-function"><i class="fa fa-check"></i><b>3.2</b> Normal error distribution with an identity link function</a></li>
+<li class="chapter" data-level="3.3" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-an-identity-link-function"><i class="fa fa-check"></i><b>3.3</b> Gamma error distribution with an identity link function</a></li>
+<li class="chapter" data-level="3.4" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#comparison-of-three-models"><i class="fa fa-check"></i><b>3.4</b> Comparison of three models</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html"><i class="fa fa-check"></i><b>4</b> Log-linear test: Melanoma data</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html#considering-both-tumour-type-and-tumour-site-as-response-variable"><i class="fa fa-check"></i><b>4.1</b> Considering both tumour type and tumour site as response variable</a></li>
+<li class="chapter" data-level="4.2" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html#considering-tumour-type-as-a-response-variable-and-tumour-site-as-explanatory-variable"><i class="fa fa-check"></i><b>4.2</b> Considering tumour type as a response variable and tumour site as explanatory variable</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html"><i class="fa fa-check"></i><b>5</b> Detailed linear regression: Insurance redlining</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#introduction"><i class="fa fa-check"></i><b>5.1</b> Introduction</a></li>
+<li class="chapter" data-level="5.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#setting-up-the-data"><i class="fa fa-check"></i><b>5.2</b> Setting up the data</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#the-observations"><i class="fa fa-check"></i><b>5.2.1</b> The observations</a></li>
+<li class="chapter" data-level="5.2.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#the-variables"><i class="fa fa-check"></i><b>5.2.2</b> The variables</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#standard-linear-model"><i class="fa fa-check"></i><b>5.3</b> Standard Linear Model</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#exploratory-data-analysis-1"><i class="fa fa-check"></i><b>5.3.1</b> Exploratory Data Analysis</a></li>
+<li class="chapter" data-level="5.3.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#variable-selection"><i class="fa fa-check"></i><b>5.3.2</b> Variable Selection</a></li>
+<li class="chapter" data-level="5.3.3" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#model-diagnostics"><i class="fa fa-check"></i><b>5.3.3</b> Model Diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#added-variable-plots-for-race-and-age"><i class="fa fa-check"></i><b>5.4</b> Added Variable Plots for Race and Age</a></li>
+<li class="chapter" data-level="5.5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#conclusion"><i class="fa fa-check"></i><b>5.5</b> Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>6</b> Detailed time series: Chickenpox time series project</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="intro.html"><a href="intro.html#eda"><i class="fa fa-check"></i><b>6.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="6.2" data-path="intro.html"><a href="intro.html#methodology"><i class="fa fa-check"></i><b>6.2</b> Methodology</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="intro.html"><a href="intro.html#initial-setup"><i class="fa fa-check"></i><b>6.2.1</b> Initial setup</a></li>
+<li class="chapter" data-level="6.2.2" data-path="intro.html"><a href="intro.html#order-selection"><i class="fa fa-check"></i><b>6.2.2</b> Order selection</a></li>
+<li class="chapter" data-level="6.2.3" data-path="intro.html"><a href="intro.html#prior-posterior"><i class="fa fa-check"></i><b>6.2.3</b> Prior and posterior distributions</a></li>
+<li class="chapter" data-level="6.2.4" data-path="intro.html"><a href="intro.html#mcmc"><i class="fa fa-check"></i><b>6.2.4</b> Markov chain Monte Carlo algorithm</a></li>
+<li class="chapter" data-level="6.2.5" data-path="intro.html"><a href="intro.html#ppc"><i class="fa fa-check"></i><b>6.2.5</b> Posterior predictive checks</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="intro.html"><a href="intro.html#results"><i class="fa fa-check"></i><b>6.3</b> Results</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="intro.html"><a href="intro.html#convergence"><i class="fa fa-check"></i><b>6.3.1</b> Convergence and posterior predictive checks</a></li>
+<li class="chapter" data-level="6.3.2" data-path="intro.html"><a href="intro.html#residual-checks"><i class="fa fa-check"></i><b>6.3.2</b> Residual checks and other non-Bayesian diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="intro.html"><a href="intro.html#discussion"><i class="fa fa-check"></i><b>6.4</b> Discussion</a></li>
+<li class="chapter" data-level="6.5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#conclusion"><i class="fa fa-check"></i><b>6.5</b> Conclusion</a></li>
+<li class="chapter" data-level="6.6" data-path="intro.html"><a href="intro.html#appendices"><i class="fa fa-check"></i><b>6.6</b> Appendices</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="intro.html"><a href="intro.html#r-packages"><i class="fa fa-check"></i><b>6.6.1</b> R packages</a></li>
+<li class="chapter" data-level="6.6.2" data-path="intro.html"><a href="intro.html#reference-list"><i class="fa fa-check"></i><b>6.6.2</b> Reference List</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="generalised-linear-models-plasma-study" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Chapter 3</span> Generalised linear models: Plasma study<a href="generalised-linear-models-plasma-study.html#generalised-linear-models-plasma-study" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>The relationship between plasma concentration and blood clotting time was investigated in a study involving plasma diluted to nine different percentage concentrations. Clotting was induced using two types of thromboplastin, with the time taken for blood to clot recorded in seconds. The primary objective of this study is to examine how clotting time varies with plasma concentration and whether this relationship differs between the two types of thromboplastin.</p>
+<p>For the purposes of the analysis, plasma concentration (<span class="math inline">\(u\)</span>) is treated as a continuous explanatory variable, while thromboplastin type (<code>lot</code>) is treated as a categorical explanatory variable with two levels. Clotting time is treated as the response variable.</p>
+<p>Although a conventional linear model provides a natural starting point for investigating these relationships, its underlying assumptions may be inappropriate for modelling clotting times. In particular, the strictly positive nature of the response variable warrants consideration of alternative distributional assumptions and link functions within the generalised linear modelling (GLM) framework.</p>
+<p>Accordingly, three modelling approaches are considered.</p>
+<ol style="list-style-type: decimal">
+<li>A gamma error distribution with a logarithmic link function.</li>
+<li>A normal error distribution with an identity link function.</li>
+<li>A gamma error distribution with an identity link function.</li>
+</ol>
+<p>The subsequent analysis explores the suitability of each modelling approach, with the aim of identifying a model that adequately describes the observed data and provides a meaningful interpretation of the relationship between plasma concentration, thromboplastin type and clotting time.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="generalised-linear-models-plasma-study.html#cb27-1" tabindex="-1"></a>Clotting <span class="ot">=</span> <span class="fu">read.table</span>(<span class="st">&quot;data/clotting_times.txt&quot;</span>,<span class="at">stringsAsFactors=</span><span class="cn">TRUE</span>)</span>
+<span id="cb27-2"><a href="generalised-linear-models-plasma-study.html#cb27-2" tabindex="-1"></a><span class="fu">attach</span>(Clotting); lot<span class="ot">=</span><span class="fu">factor</span>(lot); <span class="fu">hist</span>(<span class="fu">log</span>(time),<span class="at">xlab=</span><span class="st">&quot;Clotting Time&quot;</span>,<span class="at">main=</span><span class="st">&quot;Histogram of log(Clotting Time)&quot;</span>)</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-1-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="generalised-linear-models-plasma-study.html#cb28-1" tabindex="-1"></a>logu <span class="ot">=</span> <span class="fu">log</span>(u); logtime <span class="ot">=</span> <span class="fu">log</span>(time)</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="generalised-linear-models-plasma-study.html#cb29-1" tabindex="-1"></a><span class="fu">plot</span>(logu,logtime,<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)[lot],<span class="at">xlab=</span><span class="st">&quot;log(Plasma Concentration)&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;log(Clotting Time)&quot;</span>,<span class="at">main=</span><span class="st">&quot;Clotting Time vs Plasma Concentration&quot;</span>)</span>
+<span id="cb29-2"><a href="generalised-linear-models-plasma-study.html#cb29-2" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,<span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Clotting agent type 1&quot;</span>,<span class="st">&quot;Clotting agent type 2&quot;</span>),<span class="at">pch=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>))</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-2-1.png" alt="" width="672" />
+<em>Figure 1 - Histogram, and plot of log(Clotting Time) against log(Plasma Concentration)</em></p>
+<div id="gamma-error-distribution-with-a-logarithmic-link-function" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Gamma error distribution with a logarithmic link function<a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-a-logarithmic-link-function" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A quick look at the clotting time variable shows positive skew. A log transformation seems helpful, as depicted on the left in Figure 1.</p>
+<p>When plotting clotting time against plasma concentration, the clearest relationship is obtained by taking logs of both variables as in the right side of Figure 1. When we then identify the observations that relate to the different clotting agent types (“clotting agent”
+henceforth), there is a clear vertical separation between the observations of the two types.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="generalised-linear-models-plasma-study.html#cb30-1" tabindex="-1"></a>out1<span class="ot">=</span><span class="fu">glm</span>(<span class="fu">log</span>(time)<span class="sc">~</span>lot<span class="sc">+</span>logu<span class="sc">+</span><span class="fu">I</span>(logu<span class="sc">^</span><span class="dv">2</span>),<span class="at">family=</span><span class="fu">Gamma</span>(<span class="at">link=</span><span class="st">&quot;log&quot;</span>))</span>
+<span id="cb30-2"><a href="generalised-linear-models-plasma-study.html#cb30-2" tabindex="-1"></a>time1<span class="ot">=</span><span class="fu">fitted.values</span>(out1); res1<span class="ot">=</span><span class="fu">residuals</span>(out1,<span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;deviance&quot;</span>))</span>
+<span id="cb30-3"><a href="generalised-linear-models-plasma-study.html#cb30-3" tabindex="-1"></a><span class="fu">plot</span>(time1,res1,<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)[lot],<span class="at">xlab=</span><span class="st">&quot;Fitted Values&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Deviance Residuals&quot;</span>,<span class="at">main=</span><span class="st">&quot;Residuals Plot with Squared Term&quot;</span>,<span class="at">xlim=</span><span class="fu">c</span>(<span class="fu">min</span>(time1),<span class="fu">max</span>(time1)<span class="sc">+</span><span class="fl">0.25</span>))</span>
+<span id="cb30-4"><a href="generalised-linear-models-plasma-study.html#cb30-4" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,<span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Clotting agent type 1&quot;</span>,<span class="st">&quot;Clotting agent type 2&quot;</span>),<span class="at">pch=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>))</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="generalised-linear-models-plasma-study.html#cb31-1" tabindex="-1"></a>out1reject <span class="ot">=</span> <span class="fu">glm</span>(<span class="fu">log</span>(time)<span class="sc">~</span>lot<span class="sc">+</span>logu,<span class="at">family=</span><span class="fu">Gamma</span>(<span class="at">link=</span><span class="st">&quot;log&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="generalised-linear-models-plasma-study.html#cb32-1" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(out1reject),<span class="fu">residuals</span>(out1reject,<span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;deviance&quot;</span>)),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)[lot],<span class="at">xlab=</span><span class="st">&quot;Fitted Values&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Deviance Residuals&quot;</span>,<span class="at">main=</span><span class="st">&quot;Residuals Plot without Squared Term&quot;</span>,<span class="at">xlim=</span><span class="fu">c</span>(<span class="fu">min</span>(<span class="fu">fitted</span>(out1reject)),<span class="fu">max</span>(<span class="fu">fitted</span>(out1reject))<span class="sc">+</span><span class="fl">0.25</span>))</span>
+<span id="cb32-2"><a href="generalised-linear-models-plasma-study.html#cb32-2" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topright&quot;</span>,<span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Clotting agent type 1&quot;</span>,<span class="st">&quot;Clotting agent type 2&quot;</span>),<span class="at">pch=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>))</span>
+<span id="cb32-3"><a href="generalised-linear-models-plasma-study.html#cb32-3" tabindex="-1"></a><span class="fu">lines</span>(<span class="fu">lowess</span>(<span class="fu">fitted</span>(out1reject)[lot<span class="sc">==</span><span class="dv">1</span>],<span class="fu">residuals</span>(out1reject,<span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;deviance&quot;</span>))[lot<span class="sc">==</span><span class="dv">1</span>]),<span class="at">col=</span><span class="st">&#39;red&#39;</span>)</span>
+<span id="cb32-4"><a href="generalised-linear-models-plasma-study.html#cb32-4" tabindex="-1"></a><span class="fu">lines</span>(<span class="fu">lowess</span>(<span class="fu">fitted</span>(out1reject)[lot<span class="sc">==</span><span class="dv">2</span>],<span class="fu">residuals</span>(out1reject,<span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;deviance&quot;</span>))[lot<span class="sc">==</span><span class="dv">2</span>]),<span class="at">col=</span><span class="st">&#39;blue&#39;</span>)</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" />
+<em>Figure 2 – Deviance residuals versus Fitted Values plot with and without a squared term in plasma concentration</em></p>
+<p>An obvious first model to fit is one that includes both plasma concentration and the clotting agent. However, this model leads to a clear quadratic pattern in the residuals vs fitted values plot as depicted in Figure 2. Hence we add a squared term in the log of plasma concentration.</p>
+<p>In Figure 2, the residuals plot shows no clear evidence of non-constant variance, although there are some linear patterns in both the red and blue points. Nevertheless, the overall fit of the model is quite good, especially with only 0.00167 in deviance remaining.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="generalised-linear-models-plasma-study.html#cb33-1" tabindex="-1"></a><span class="fu">summary</span>(out1); <span class="fu">anova</span>(out1)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## glm(formula = log(time) ~ lot + logu + I(logu^2), family = Gamma(link = &quot;log&quot;))
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)  2.074664   0.029531  70.254  &lt; 2e-16 ***
+## lot2        -0.146342   0.005141 -28.464 8.61e-14 ***
+## logu        -0.357526   0.019526 -18.311 3.54e-11 ***
+## I(logu^2)    0.029518   0.003050   9.677 1.40e-07 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## (Dispersion parameter for Gamma family taken to be 0.0001189496)
+## 
+##     Null deviance: 0.5871638  on 17  degrees of freedom
+## Residual deviance: 0.0016708  on 14  degrees of freedom
+## AIC: -64.012
+## 
+## Number of Fisher Scoring iterations: 3</code></pre>
+<pre><code>## Analysis of Deviance Table
+## 
+## Model: Gamma, link: log
+## 
+## Response: log(time)
+## 
+## Terms added sequentially (first to last)
+## 
+## 
+##           Df Deviance Resid. Df Resid. Dev        F    Pr(&gt;F)    
+## NULL                         17    0.58716                       
+## lot        1  0.09330        16    0.49387  784.355 1.076e-13 ***
+## logu       1  0.48099        15    0.01288 4043.620 &lt; 2.2e-16 ***
+## I(logu^2)  1  0.01121        14    0.00167   94.218 1.349e-07 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p><em>Figure 3 – Summary and ANOVA output of model with Gamma errors and log link</em></p>
+<p>Hence, our model is
+<span class="math display">\[
+\begin{aligned}
+\widehat{\text{Clotting time}} &amp;= \exp\left(\widehat{\beta_0} + \widehat{\beta_1}\,\text{lot} + \widehat{\beta_2}\log u + \widehat{\beta_3}(\log u)^2\right) \\
+&amp;= \exp\left(2.07 - 0.15\,\text{lot} - 0.38\log u + 0.03(\log u)^2\right),
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(lot\)</span> is the clotting agent and <span class="math inline">\(u\)</span> is the plasma concentration.</p>
+<p>We can see that the p-values are all highly significant. Moreover, the ANOVA output shows that the remaining deviance after fitting the three covariates is only 0.00167. The log of the plasma concentration clearly produces a much larger change in deviance that the clotting agent, but the clotting agent is still relevant (still has a low p-value and has a significant change in a deviance) in a model that already includes the plasma concentration.</p>
+</div>
+<div id="normal-error-distribution-with-an-identity-link-function" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Normal error distribution with an identity link function<a href="generalised-linear-models-plasma-study.html#normal-error-distribution-with-an-identity-link-function" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="generalised-linear-models-plasma-study.html#cb36-1" tabindex="-1"></a>out2<span class="ot">=</span><span class="fu">lm</span>(<span class="fu">log</span>(time)<span class="sc">~</span>lot<span class="sc">+</span>logu<span class="sc">+</span><span class="fu">I</span>(logu<span class="sc">^</span><span class="dv">2</span>)); <span class="fu">summary</span>(out2); <span class="fu">anova</span>(out2)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## lm(formula = log(time) ~ lot + logu + I(logu^2))
+## 
+## Residuals:
+##       Min        1Q    Median        3Q       Max 
+## -0.037694 -0.020847 -0.006341  0.022091  0.056984 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)  6.814490   0.089415   76.21  &lt; 2e-16 ***
+## lot2        -0.469822   0.015567  -30.18 3.84e-14 ***
+## logu        -1.545864   0.059121  -26.15 2.77e-13 ***
+## I(logu^2)    0.152371   0.009236   16.50 1.44e-10 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## Residual standard error: 0.03302 on 14 degrees of freedom
+## Multiple R-squared:  0.9977, Adjusted R-squared:  0.9972 
+## F-statistic:  2032 on 3 and 14 DF,  p-value: &lt; 2.2e-16</code></pre>
+<pre><code>## Analysis of Variance Table
+## 
+## Response: log(time)
+##           Df Sum Sq Mean Sq F value    Pr(&gt;F)    
+## lot        1 0.9933  0.9933  910.85 3.841e-14 ***
+## logu       1 5.3590  5.3590 4914.19 &lt; 2.2e-16 ***
+## I(logu^2)  1 0.2968  0.2968  272.17 1.436e-10 ***
+## Residuals 14 0.0153  0.0011                      
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p><em>Figure 4 – Summary output of model with Normal errors with identity link</em></p>
+<p>In fitting the standard linear model, we again encounter the problem in the residuals plot if we do not include a squared term. The summary output is given in Figure 4 and we can immediately notice very small p-values and a very high adjusted R-squared value.</p>
+<p>Hence, our model is
+<span class="math display">\[
+\begin{aligned}
+\widehat{\text{Clotting time}} &amp;= \widehat{\beta_0} + \widehat{\beta_1}\,\text{lot} + \widehat{\beta_2}\log u + \widehat{\beta_3}(\log u)^2 \\
+&amp;= 6.81 - 0.47\,\text{lot} - 1.55\log u + 0.15(\log u)^2.
+\end{aligned}
+\]</span></p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="generalised-linear-models-plasma-study.html#cb39-1" tabindex="-1"></a>time2<span class="ot">=</span><span class="fu">fitted.values</span>(out2); res2<span class="ot">=</span><span class="fu">residuals</span>(out2)</span>
+<span id="cb39-2"><a href="generalised-linear-models-plasma-study.html#cb39-2" tabindex="-1"></a><span class="fu">plot</span>(time2,res2,<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)[lot],<span class="at">xlab=</span><span class="st">&quot;Fitted Values&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Deviance Residuals&quot;</span>,<span class="at">main=</span><span class="st">&quot;Residuals Plot for Standard Linear Model&quot;</span>,<span class="at">xlim=</span><span class="fu">c</span>(<span class="fu">min</span>(time1),<span class="fu">max</span>(time1)<span class="sc">+</span><span class="fl">0.25</span>))</span>
+<span id="cb39-3"><a href="generalised-linear-models-plasma-study.html#cb39-3" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;right&quot;</span>,<span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Clotting agent type 1&quot;</span>,<span class="st">&quot;Clotting agent type 2&quot;</span>),<span class="at">pch=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>))</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-7-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="generalised-linear-models-plasma-study.html#cb40-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">pty=</span><span class="st">&quot;s&quot;</span>)</span>
+<span id="cb40-2"><a href="generalised-linear-models-plasma-study.html#cb40-2" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">residuals</span>(out2),<span class="at">main=</span><span class="st">&quot;Quantile-Quantile Plot&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;Gaussian Quantiles&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Residuals&quot;</span>,<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)[lot])</span>
+<span id="cb40-3"><a href="generalised-linear-models-plasma-study.html#cb40-3" tabindex="-1"></a><span class="fu">qqline</span>(<span class="fu">residuals</span>(out2)); <span class="fu">abline</span>(<span class="at">v=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&#39;grey&#39;</span>); <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&#39;grey&#39;</span>)</span>
+<span id="cb40-4"><a href="generalised-linear-models-plasma-study.html#cb40-4" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;topleft&quot;</span>,<span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Type 1&quot;</span>,<span class="st">&quot;Type 2&quot;</span>),<span class="at">pch=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)); <span class="fu">par</span>(<span class="at">pty=</span><span class="st">&quot;m&quot;</span>)</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" />
+<em>Figure 5 – Diagnostic plots for linear model</em></p>
+<p>In Figure 5, there appear to be no clear issues with the residuals plot with regards to independence of errors or linearity. There may be a minor issue heteroskedasticity, but there are also fewer observations on the right. The Q-Q plot indicates some positive skew in the data, which is consistent with the histogram in Figure 1.</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="generalised-linear-models-plasma-study.html#cb41-1" tabindex="-1"></a><span class="fu">plot</span>(out2, <span class="at">which=</span><span class="dv">4</span>, <span class="at">main=</span><span class="st">&quot;Residuals vs Leverage&quot;</span>)</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="generalised-linear-models-plasma-study.html#cb42-1" tabindex="-1"></a><span class="fu">plot</span>(out2, <span class="at">which=</span><span class="dv">5</span>, <span class="at">main=</span><span class="st">&quot;Residuals vs Leverage&quot;</span>)</span>
+<span id="cb42-2"><a href="generalised-linear-models-plasma-study.html#cb42-2" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v=</span><span class="dv">2</span><span class="sc">*</span><span class="dv">4</span><span class="sc">/</span><span class="dv">18</span>, <span class="at">col=</span><span class="st">&#39;red&#39;</span>)</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-10-1.png" alt="" width="672" />
+<em>Figure 6 – Cook’s Distance and Residuals vs Leverage Plot</em></p>
+<p>In the Cook’s Distance plot in Figure 6, we can see that observation 1 may be an issue. We can confirm that it is a high leverage observation on the horizontal axis of the residuals versus leverage plot. However, it turns out that refitting the model without this observation hardly changes any aspect of the fitting, so we conclude that observation 1 is not an issue.</p>
+</div>
+<div id="gamma-error-distribution-with-an-identity-link-function" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Gamma error distribution with an identity link function<a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-an-identity-link-function" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="generalised-linear-models-plasma-study.html#cb43-1" tabindex="-1"></a>out3<span class="ot">=</span><span class="fu">glm</span>(<span class="fu">log</span>(time)<span class="sc">~</span>lot<span class="sc">+</span>logu<span class="sc">+</span><span class="fu">I</span>(logu<span class="sc">^</span><span class="dv">2</span>),<span class="at">family=</span><span class="fu">Gamma</span>(<span class="at">link=</span><span class="st">&quot;identity&quot;</span>)); <span class="fu">summary</span>(out3); <span class="fu">anova</span>(out3)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## glm(formula = log(time) ~ lot + logu + I(logu^2), family = Gamma(link = &quot;identity&quot;))
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)  6.75299    0.10781   62.64  &lt; 2e-16 ***
+## lot2        -0.46080    0.01546  -29.81 4.55e-14 ***
+## logu        -1.51101    0.06732  -22.45 2.24e-12 ***
+## I(logu^2)    0.14740    0.01007   14.63 7.07e-10 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## (Dispersion parameter for Gamma family taken to be 0.0001079111)
+## 
+##     Null deviance: 0.587164  on 17  degrees of freedom
+## Residual deviance: 0.001507  on 14  degrees of freedom
+## AIC: -65.868
+## 
+## Number of Fisher Scoring iterations: 3</code></pre>
+<pre><code>## Analysis of Deviance Table
+## 
+## Model: Gamma, link: identity
+## 
+## Response: log(time)
+## 
+## Terms added sequentially (first to last)
+## 
+## 
+##           Df Deviance Resid. Df Resid. Dev       F    Pr(&gt;F)    
+## NULL                         17    0.58716                      
+## lot        1  0.09330        16    0.49387  864.59 5.503e-14 ***
+## logu       1  0.46828        15    0.02558 4339.50 &lt; 2.2e-16 ***
+## I(logu^2)  1  0.02408        14    0.00151  223.12 5.380e-10 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
+<p><em>Figure 7 – Summary and ANOVA output of model with Gamma errors and identity link</em></p>
+<p>In fitting the Gamma errors (identity link) model, we again encounter the problem in the residuals plot if we do not include a squared term. The summary output is given in Figure 7 and we can immediately notice very small p-values and a very high adjusted R-squared value.</p>
+<p>Hence, our model is
+<span class="math display">\[
+\begin{aligned}
+\widehat{\text{Clotting time}} &amp;= \widehat{\beta}_0 + \widehat{\beta}_1\,\text{lot} + \widehat{\beta}_2 \log u + \widehat{\beta}_3 (\log u)^2 \\
+&amp;= 6.75 - 0.46\,\text{lot} - 1.51 \log u + 0.15 (\log u)^2.
+\end{aligned}
+\]</span></p>
+<p>It is notable that the coefficients here are extremely similar to the model with Normal errors with identity link function in Figure 4. The ANOVA output shows that the remaining deviance after fitting the three covariates is only 0.00151. The log of the plasma concentration clearly produces a much larger change in deviance that the clotting agent, but the clotting agent is still relevant (still has a low p-value and has a significant change in a deviance) in a model that already includes the plasma concentration.</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="generalised-linear-models-plasma-study.html#cb46-1" tabindex="-1"></a>time3<span class="ot">=</span><span class="fu">fitted.values</span>(out3); res3<span class="ot">=</span><span class="fu">residuals</span>(out3,<span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;deviance&quot;</span>))</span>
+<span id="cb46-2"><a href="generalised-linear-models-plasma-study.html#cb46-2" tabindex="-1"></a><span class="fu">plot</span>(time3,res3,<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>)[lot],<span class="at">xlab=</span><span class="st">&quot;Fitted Values&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Deviance Residuals&quot;</span>,<span class="at">main=</span><span class="st">&quot;Residuals Plot for Model with Gamma Errors (Identity Link)&quot;</span>)</span>
+<span id="cb46-3"><a href="generalised-linear-models-plasma-study.html#cb46-3" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">&quot;bottomright&quot;</span>,<span class="at">legend=</span><span class="fu">c</span>(<span class="st">&quot;Clotting agent type 1&quot;</span>,<span class="st">&quot;Clotting agent type 2&quot;</span>),<span class="at">pch=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>),<span class="at">col=</span><span class="fu">c</span>(<span class="st">&quot;red&quot;</span>,<span class="st">&quot;blue&quot;</span>))</span></code></pre></div>
+<p><img src="02-Ch2b_files/figure-html/unnamed-chunk-12-1.png" alt="" width="672" />
+<em>Figure 8 – Deviance residuals versus Fitted Values plot of model with Gamma errors and identity link</em></p>
+<p>In Figure 8, the residuals plot shows no clear evidence of non-constant variance.</p>
+</div>
+<div id="comparison-of-three-models" class="section level2 hasAnchor" number="3.4">
+<h2><span class="header-section-number">3.4</span> Comparison of three models<a href="generalised-linear-models-plasma-study.html#comparison-of-three-models" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>One argument in favour of the model with Gamma errors and log link is that it has the nice property of matching the possible ranges of values for its regression equation.</p>
+<p>In other words, in the equation
+<span class="math display">\[
+\widehat{\text{Clotting time}} = \exp\left(\widehat{\beta}_0 + \widehat{\beta}_1\,\text{lot} + \widehat{\beta}_2 \log u + \widehat{\beta}_3 (\log u)^2\right),
+\]</span>
+the left hand side of the equation ranges in the positive real numbers and so does the right hand side of the equation. None of the other models have this property, so there may be problems with predictions that return negative values. However, this should not be a big deal if we stick to typical values of plasma concentration in our model. We can see the fitted values are all positive for the three models.</p>
+<p>In the model with Normal errors, we saw positive skewness in the response from the Q-Q plot (Figure 5). This may be due to the fact that the response is naturally skewed, as depicted in Figure 1. This would suggest that the two Gamma models may be more suitable, as the Gamma distribution is positively skewed.</p>
+<p>With all three models, we saw the same problem with the residuals plot if we did not include the squared term, in a very similar fashion to Figure 2.</p>
+<p>For the two models that used the identity link but had a different assumption for the distribution of the errors, we found that the coefficients were very similar (see Figure 4 and Figure 7).</p>
+<p>All in all, all three models seemed to fit quite well, the Normal model having an adjusted R-squared value of 0.9972, while the remaining deviance was miniscule for both Gamma models. The residual plots for all three were also reasonable.</p>
+<p>We may prefer the model with Gamma errors and identity link because it had the best residuals plot (Figure 8) and assumes the response has a Gamma distribution, which is desirable for its skewness properties.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="time-series-petrol-price.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="log-linear-test-melanoma-data.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/zhigenlin/stats/edit/master/02-Ch2b.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/zhigenlin/stats/blob/master/02-Ch2b.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

@@ -1,7 +1,7 @@
 --- 
 title: "Statistics"
 author: ''
-date: "2026-11-08"
+date: "2026-12-22"
 site: bookdown::bookdown_site
 ---
 
@@ -9,6 +9,4 @@ site: bookdown::bookdown_site
 
 # Overview
 
-This website will feature some worked examples from different areas of statistics.
-
-You can also check out my larger articles on [my website](https://zhigenlin.com).
+This website features work I have done from different areas of statistics.

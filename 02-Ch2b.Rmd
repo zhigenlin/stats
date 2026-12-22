@@ -1,0 +1,164 @@
+
+# Generalised linear models: Plasma study
+
+The relationship between plasma concentration and blood clotting time was investigated in a study involving plasma diluted to nine different percentage concentrations. Clotting was induced using two types of thromboplastin, with the time taken for blood to clot recorded in seconds. The primary objective of this study is to examine how clotting time varies with plasma concentration and whether this relationship differs between the two types of thromboplastin.
+
+For the purposes of the analysis, plasma concentration ($u$) is treated as a continuous explanatory variable, while thromboplastin type (`lot`) is treated as a categorical explanatory variable with two levels. Clotting time is treated as the response variable.
+
+Although a conventional linear model provides a natural starting point for investigating these relationships, its underlying assumptions may be inappropriate for modelling clotting times. In particular, the strictly positive nature of the response variable warrants consideration of alternative distributional assumptions and link functions within the generalised linear modelling (GLM) framework.
+
+Accordingly, three modelling approaches are considered.
+
+1. A gamma error distribution with a logarithmic link function.
+2. A normal error distribution with an identity link function.
+3. A gamma error distribution with an identity link function.
+
+The subsequent analysis explores the suitability of each modelling approach, with the aim of identifying a model that adequately describes the observed data and provides a meaningful interpretation of the relationship between plasma concentration, thromboplastin type and clotting time.
+
+```{r}
+Clotting = read.table("data/clotting_times.txt",stringsAsFactors=TRUE)
+attach(Clotting); lot=factor(lot); hist(log(time),xlab="Clotting Time",main="Histogram of log(Clotting Time)")
+logu = log(u); logtime = log(time)
+```
+```{r}
+plot(logu,logtime,col=c("red","blue")[lot],xlab="log(Plasma Concentration)",ylab="log(Clotting Time)",main="Clotting Time vs Plasma Concentration")
+legend("topright",legend=c("Clotting agent type 1","Clotting agent type 2"),pch=c(1,1),col=c("red","blue"))
+```
+*Figure 1 - Histogram, and plot of log(Clotting Time) against log(Plasma Concentration)*
+
+## Gamma error distribution with a logarithmic link function
+
+A quick look at the clotting time variable shows positive skew. A log transformation seems helpful, as depicted on the left in Figure 1.
+
+When plotting clotting time against plasma concentration, the clearest relationship is obtained by taking logs of both variables as in the right side of Figure 1. When we then identify the observations that relate to the different clotting agent types ("clotting agent"
+henceforth), there is a clear vertical separation between the observations of the two types.
+
+```{r}
+out1=glm(log(time)~lot+logu+I(logu^2),family=Gamma(link="log"))
+time1=fitted.values(out1); res1=residuals(out1,type=c("deviance"))
+plot(time1,res1,col=c("red","blue")[lot],xlab="Fitted Values",ylab="Deviance Residuals",main="Residuals Plot with Squared Term",xlim=c(min(time1),max(time1)+0.25))
+legend("topright",legend=c("Clotting agent type 1","Clotting agent type 2"),pch=c(1,1),col=c("red","blue"))
+out1reject = glm(log(time)~lot+logu,family=Gamma(link="log"))
+```
+```{r}
+plot(fitted(out1reject),residuals(out1reject,type=c("deviance")),col=c("red","blue")[lot],xlab="Fitted Values",ylab="Deviance Residuals",main="Residuals Plot without Squared Term",xlim=c(min(fitted(out1reject)),max(fitted(out1reject))+0.25))
+legend("topright",legend=c("Clotting agent type 1","Clotting agent type 2"),pch=c(1,1),col=c("red","blue"))
+lines(lowess(fitted(out1reject)[lot==1],residuals(out1reject,type=c("deviance"))[lot==1]),col='red')
+lines(lowess(fitted(out1reject)[lot==2],residuals(out1reject,type=c("deviance"))[lot==2]),col='blue')
+```
+*Figure 2 – Deviance residuals versus Fitted Values plot with and without a squared term in plasma concentration*
+
+An obvious first model to fit is one that includes both plasma concentration and the clotting agent. However, this model leads to a clear quadratic pattern in the residuals vs fitted values plot as depicted in Figure 2. Hence we add a squared term in the log of plasma concentration.
+
+In Figure 2, the residuals plot shows no clear evidence of non-constant variance, although there are some linear patterns in both the red and blue points. Nevertheless, the overall fit of the model is quite good, especially with only 0.00167 in deviance remaining.
+
+```{r}
+summary(out1); anova(out1)
+```
+*Figure 3 – Summary and ANOVA output of model with Gamma errors and log link*
+
+Hence, our model is
+$$
+\begin{aligned}
+\widehat{\text{Clotting time}} &= \exp\left(\widehat{\beta_0} + \widehat{\beta_1}\,\text{lot} + \widehat{\beta_2}\log u + \widehat{\beta_3}(\log u)^2\right) \\
+&= \exp\left(2.07 - 0.15\,\text{lot} - 0.38\log u + 0.03(\log u)^2\right),
+\end{aligned}
+$$
+
+where $lot$ is the clotting agent and $u$ is the plasma concentration.
+
+We can see that the p-values are all highly significant. Moreover, the ANOVA output shows that the remaining deviance after fitting the three covariates is only 0.00167. The log of the plasma concentration clearly produces a much larger change in deviance that the clotting agent, but the clotting agent is still relevant (still has a low p-value and has a significant change in a deviance) in a model that already includes the plasma concentration.
+
+##  Normal error distribution with an identity link function
+
+```{r}
+out2=lm(log(time)~lot+logu+I(logu^2)); summary(out2); anova(out2)
+```
+*Figure 4 – Summary output of model with Normal errors with identity link*
+
+In fitting the standard linear model, we again encounter the problem in the residuals plot if we do not include a squared term. The summary output is given in Figure 4 and we can immediately notice very small p-values and a very high adjusted R-squared value.
+
+Hence, our model is
+$$
+\begin{aligned}
+\widehat{\text{Clotting time}} &= \widehat{\beta_0} + \widehat{\beta_1}\,\text{lot} + \widehat{\beta_2}\log u + \widehat{\beta_3}(\log u)^2 \\
+&= 6.81 - 0.47\,\text{lot} - 1.55\log u + 0.15(\log u)^2.
+\end{aligned}
+$$
+
+```{r}
+time2=fitted.values(out2); res2=residuals(out2)
+plot(time2,res2,col=c("red","blue")[lot],xlab="Fitted Values",ylab="Deviance Residuals",main="Residuals Plot for Standard Linear Model",xlim=c(min(time1),max(time1)+0.25))
+legend("right",legend=c("Clotting agent type 1","Clotting agent type 2"),pch=c(1,1),col=c("red","blue"))
+```
+```{r}
+par(pty="s")
+qqnorm(residuals(out2),main="Quantile-Quantile Plot",xlab="Gaussian Quantiles",ylab="Residuals",col=c("red","blue")[lot])
+qqline(residuals(out2)); abline(v=0,col='grey'); abline(h=0,col='grey')
+legend("topleft",legend=c("Type 1","Type 2"),pch=c(1,1),col=c("red","blue")); par(pty="m")
+```
+*Figure 5 – Diagnostic plots for linear model*
+
+In Figure 5, there appear to be no clear issues with the residuals plot with regards to independence of errors or linearity. There may be a minor issue heteroskedasticity, but there are also fewer observations on the right. The Q-Q plot indicates some positive skew in the data, which is consistent with the histogram in Figure 1.
+
+```{r}
+plot(out2, which=4, main="Residuals vs Leverage")
+```
+
+```{r}
+plot(out2, which=5, main="Residuals vs Leverage")
+abline(v=2*4/18, col='red')
+```
+*Figure 6 – Cook’s Distance and Residuals vs Leverage Plot*
+
+In the Cook’s Distance plot in Figure 6, we can see that observation 1 may be an issue. We can confirm that it is a high leverage observation on the horizontal axis of the residuals versus leverage plot. However, it turns out that refitting the model without this observation hardly changes any aspect of the fitting, so we conclude that observation 1 is not an issue.
+
+## Gamma error distribution with an identity link function
+
+```{r}
+out3=glm(log(time)~lot+logu+I(logu^2),family=Gamma(link="identity")); summary(out3); anova(out3)
+```
+*Figure 7 – Summary and ANOVA output of model with Gamma errors and identity link*
+
+In fitting the Gamma errors (identity link) model, we again encounter the problem in the residuals plot if we do not include a squared term. The summary output is given in Figure 7 and we can immediately notice very small p-values and a very high adjusted R-squared value.
+
+Hence, our model is
+$$
+\begin{aligned}
+\widehat{\text{Clotting time}} &= \widehat{\beta}_0 + \widehat{\beta}_1\,\text{lot} + \widehat{\beta}_2 \log u + \widehat{\beta}_3 (\log u)^2 \\
+&= 6.75 - 0.46\,\text{lot} - 1.51 \log u + 0.15 (\log u)^2.
+\end{aligned}
+$$
+
+It is notable that the coefficients here are extremely similar to the model with Normal errors with identity link function in Figure 4. The ANOVA output shows that the remaining deviance after fitting the three covariates is only 0.00151. The log of the plasma concentration clearly produces a much larger change in deviance that the clotting agent, but the clotting agent is still relevant (still has a low p-value and has a significant change in a deviance) in a model that already includes the plasma concentration.
+
+```{r}
+time3=fitted.values(out3); res3=residuals(out3,type=c("deviance"))
+plot(time3,res3,col=c("red","blue")[lot],xlab="Fitted Values",ylab="Deviance Residuals",main="Residuals Plot for Model with Gamma Errors (Identity Link)")
+legend("bottomright",legend=c("Clotting agent type 1","Clotting agent type 2"),pch=c(1,1),col=c("red","blue"))
+
+```
+*Figure 8 – Deviance residuals versus Fitted Values plot of model with Gamma errors and identity link*
+
+In Figure 8, the residuals plot shows no clear evidence of non-constant variance.
+
+## Comparison of three models
+
+One argument in favour of the model with Gamma errors and log link is that it has the nice property of matching the possible ranges of values for its regression equation.
+
+In other words, in the equation
+$$
+\widehat{\text{Clotting time}} = \exp\left(\widehat{\beta}_0 + \widehat{\beta}_1\,\text{lot} + \widehat{\beta}_2 \log u + \widehat{\beta}_3 (\log u)^2\right),
+$$
+the left hand side of the equation ranges in the positive real numbers and so does the right hand side of the equation. None of the other models have this property, so there may be problems with predictions that return negative values. However, this should not be a big deal if we stick to typical values of plasma concentration in our model. We can see the fitted values are all positive for the three models.
+
+In the model with Normal errors, we saw positive skewness in the response from the Q-Q plot (Figure 5). This may be due to the fact that the response is naturally skewed, as depicted in Figure 1. This would suggest that the two Gamma models may be more suitable, as the Gamma distribution is positively skewed.
+
+With all three models, we saw the same problem with the residuals plot if we did not include the squared term, in a very similar fashion to Figure 2.
+
+For the two models that used the identity link but had a different assumption for the distribution of the errors, we found that the coefficients were very similar (see Figure 4 and Figure 7).
+
+All in all, all three models seemed to fit quite well, the Normal model having an adjusted R-squared value of 0.9972, while the remaining deviance was miniscule for both Gamma models. The residual plots for all three were also reasonable.
+
+We may prefer the model with Gamma errors and identity link because it had the best residuals plot (Figure 8) and assumes the response has a Gamma distribution, which is desirable for its skewness properties.
+

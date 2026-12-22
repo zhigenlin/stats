@@ -1,4 +1,4 @@
-# Insurance redlining
+# Detailed linear regression: Insurance redlining
 
 ```{r}
 chicago.data = read.csv("data/chicago.csv")

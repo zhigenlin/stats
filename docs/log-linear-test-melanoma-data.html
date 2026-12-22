@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 4 Log-linear test: Melanoma data | Statistics</title>
+  <meta name="description" content="Chapter 4 Log-linear test: Melanoma data | Statistics" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 4 Log-linear test: Melanoma data | Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 4 Log-linear test: Melanoma data | Statistics" />
+  
+  
+  
+
+<meta name="author" content="" />
+
+
+<meta name="date" content="2026-12-22" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="generalised-linear-models-plasma-study.html"/>
+<link rel="next" href="detailed-linear-regression-insurance-redlining.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Stats</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Overview</a></li>
+<li class="chapter" data-level="2" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html"><i class="fa fa-check"></i><b>2</b> Time series: Petrol price</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#exploratory-data-analysis"><i class="fa fa-check"></i><b>2.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="2.2" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#converting-to-a-stationary-series"><i class="fa fa-check"></i><b>2.2</b> Converting to a stationary series</a></li>
+<li class="chapter" data-level="2.3" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#selecting-appropriate-arima-model"><i class="fa fa-check"></i><b>2.3</b> Selecting appropriate ARIMA model</a></li>
+<li class="chapter" data-level="2.4" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#choose-between-models-using-aic"><i class="fa fa-check"></i><b>2.4</b> Choose between models using AIC</a></li>
+<li class="chapter" data-level="2.5" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#diagnostic-tests-and-assessing-model-adequacy"><i class="fa fa-check"></i><b>2.5</b> Diagnostic tests and assessing model adequacy</a></li>
+<li class="chapter" data-level="2.6" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#references"><i class="fa fa-check"></i><b>2.6</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html"><i class="fa fa-check"></i><b>3</b> Generalised linear models: Plasma study</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-a-logarithmic-link-function"><i class="fa fa-check"></i><b>3.1</b> Gamma error distribution with a logarithmic link function</a></li>
+<li class="chapter" data-level="3.2" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#normal-error-distribution-with-an-identity-link-function"><i class="fa fa-check"></i><b>3.2</b> Normal error distribution with an identity link function</a></li>
+<li class="chapter" data-level="3.3" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-an-identity-link-function"><i class="fa fa-check"></i><b>3.3</b> Gamma error distribution with an identity link function</a></li>
+<li class="chapter" data-level="3.4" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#comparison-of-three-models"><i class="fa fa-check"></i><b>3.4</b> Comparison of three models</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html"><i class="fa fa-check"></i><b>4</b> Log-linear test: Melanoma data</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html#considering-both-tumour-type-and-tumour-site-as-response-variable"><i class="fa fa-check"></i><b>4.1</b> Considering both tumour type and tumour site as response variable</a></li>
+<li class="chapter" data-level="4.2" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html#considering-tumour-type-as-a-response-variable-and-tumour-site-as-explanatory-variable"><i class="fa fa-check"></i><b>4.2</b> Considering tumour type as a response variable and tumour site as explanatory variable</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html"><i class="fa fa-check"></i><b>5</b> Detailed linear regression: Insurance redlining</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#introduction"><i class="fa fa-check"></i><b>5.1</b> Introduction</a></li>
+<li class="chapter" data-level="5.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#setting-up-the-data"><i class="fa fa-check"></i><b>5.2</b> Setting up the data</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#the-observations"><i class="fa fa-check"></i><b>5.2.1</b> The observations</a></li>
+<li class="chapter" data-level="5.2.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#the-variables"><i class="fa fa-check"></i><b>5.2.2</b> The variables</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#standard-linear-model"><i class="fa fa-check"></i><b>5.3</b> Standard Linear Model</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#exploratory-data-analysis-1"><i class="fa fa-check"></i><b>5.3.1</b> Exploratory Data Analysis</a></li>
+<li class="chapter" data-level="5.3.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#variable-selection"><i class="fa fa-check"></i><b>5.3.2</b> Variable Selection</a></li>
+<li class="chapter" data-level="5.3.3" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#model-diagnostics"><i class="fa fa-check"></i><b>5.3.3</b> Model Diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#added-variable-plots-for-race-and-age"><i class="fa fa-check"></i><b>5.4</b> Added Variable Plots for Race and Age</a></li>
+<li class="chapter" data-level="5.5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#conclusion"><i class="fa fa-check"></i><b>5.5</b> Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>6</b> Detailed time series: Chickenpox time series project</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="intro.html"><a href="intro.html#eda"><i class="fa fa-check"></i><b>6.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="6.2" data-path="intro.html"><a href="intro.html#methodology"><i class="fa fa-check"></i><b>6.2</b> Methodology</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="intro.html"><a href="intro.html#initial-setup"><i class="fa fa-check"></i><b>6.2.1</b> Initial setup</a></li>
+<li class="chapter" data-level="6.2.2" data-path="intro.html"><a href="intro.html#order-selection"><i class="fa fa-check"></i><b>6.2.2</b> Order selection</a></li>
+<li class="chapter" data-level="6.2.3" data-path="intro.html"><a href="intro.html#prior-posterior"><i class="fa fa-check"></i><b>6.2.3</b> Prior and posterior distributions</a></li>
+<li class="chapter" data-level="6.2.4" data-path="intro.html"><a href="intro.html#mcmc"><i class="fa fa-check"></i><b>6.2.4</b> Markov chain Monte Carlo algorithm</a></li>
+<li class="chapter" data-level="6.2.5" data-path="intro.html"><a href="intro.html#ppc"><i class="fa fa-check"></i><b>6.2.5</b> Posterior predictive checks</a></li>
+</ul></li>
+<li class="chapter" data-level="6.3" data-path="intro.html"><a href="intro.html#results"><i class="fa fa-check"></i><b>6.3</b> Results</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="intro.html"><a href="intro.html#convergence"><i class="fa fa-check"></i><b>6.3.1</b> Convergence and posterior predictive checks</a></li>
+<li class="chapter" data-level="6.3.2" data-path="intro.html"><a href="intro.html#residual-checks"><i class="fa fa-check"></i><b>6.3.2</b> Residual checks and other non-Bayesian diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="intro.html"><a href="intro.html#discussion"><i class="fa fa-check"></i><b>6.4</b> Discussion</a></li>
+<li class="chapter" data-level="6.5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#conclusion"><i class="fa fa-check"></i><b>6.5</b> Conclusion</a></li>
+<li class="chapter" data-level="6.6" data-path="intro.html"><a href="intro.html#appendices"><i class="fa fa-check"></i><b>6.6</b> Appendices</a>
+<ul>
+<li class="chapter" data-level="6.6.1" data-path="intro.html"><a href="intro.html#r-packages"><i class="fa fa-check"></i><b>6.6.1</b> R packages</a></li>
+<li class="chapter" data-level="6.6.2" data-path="intro.html"><a href="intro.html#reference-list"><i class="fa fa-check"></i><b>6.6.2</b> Reference List</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="log-linear-test-melanoma-data" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Chapter 4</span> Log-linear test: Melanoma data<a href="log-linear-test-melanoma-data.html#log-linear-test-melanoma-data" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>This article has a corresponding <a href="https://zhigenlin.shinyapps.io/contingency/">interactive app</a>.</p>
+<p>Understanding the relationship between melanoma type and anatomical location is important for characterising patterns of disease presentation. This study investigates the association between tumour type and tumour site in a sample of 400 melanoma patients. Four tumour types were examined (Hutchinson’s melanotic freckle, superficial spreading melanoma, nodular and indeterminate) across three anatomical sites (head and neck, trunk and extremities). The data is shown in Table 1.</p>
+<table>
+<colgroup>
+<col width="16%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Site</th>
+<th align="center">Hutchinson’s melanotic freckle</th>
+<th align="center">Indeterminate</th>
+<th align="center">Nodular</th>
+<th align="center">Superficial spreading melanoma</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Extremities</td>
+<td align="center">10</td>
+<td align="center">28</td>
+<td align="center">73</td>
+<td align="center">115</td>
+</tr>
+<tr class="even">
+<td align="left">Head and Neck</td>
+<td align="center">22</td>
+<td align="center">11</td>
+<td align="center">19</td>
+<td align="center">16</td>
+</tr>
+<tr class="odd">
+<td align="left">Trunk</td>
+<td align="center">2</td>
+<td align="center">17</td>
+<td align="center">33</td>
+<td align="center">54</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1 – Count data for 400 melanoma patients</em></p>
+<p><em>Table 1</em> is a continency table, essentially a PivotTable in Excel where something has been inserted into the Columns field and the Values field are counts, i.e. cross-tabulation that aggregates only by counting. Poisson log-linear models apply to count data generally, with contingency tables being a common special case. In this particular scenario, Pearson’s chi-square test of independence would also work. When there are three or more categorical variables of count data, the Poisson log-linear test used in this article will have to be used.</p>
+<p>To begin, let us assume <span class="math inline">\(i = 1,2,3\)</span> and <span class="math inline">\(j = 1,2,3,4\)</span>, where <span class="math inline">\(i\)</span> corresponds to the number of rows in our contingency table and <span class="math inline">\(j\)</span> corresponds to the number of columns in our contingency table.</p>
+<div id="considering-both-tumour-type-and-tumour-site-as-response-variable" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Considering both tumour type and tumour site as response variable<a href="log-linear-test-melanoma-data.html#considering-both-tumour-type-and-tumour-site-as-response-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In this model we assume we have conducted multinomial sampling, <span class="math inline">\(\mathbf{N}\sim M_{3,4}(400,\mathbf{p})\)</span>, where <span class="math inline">\(\mathbf{p} = \left( p_{11},\ldots,p_{14},p_{21},\ldots,p_{34} \right)^{&#39;}\)</span> and <span class="math inline">\(\mathbf{N} = \left( N_{11},\ldots,N_{14},N_{21},\ldots,N_{34} \right)^{&#39;}\)</span>.</p>
+<p>We consider both tumour type (<em>Tumour</em>) and tumour site (<em>Site</em>) as being response variables and the grand total number of patients is fixed at 400. We want to test whether our data satisfies the independence model for multinomial sampling.</p>
+<p>Define the counts in <em>Table 1</em> as <span class="math inline">\(\mathbf{n} = \left( n_{11},\ldots,n_{14},n_{21},\ldots,n_{34} \right)^{&#39;}\)</span>.</p>
+<p>Let us refer to the individual counts in this table as <span class="math inline">\(n_{ij}\)</span>. Now let <span class="math inline">\(n_{i +}\)</span> be the row totals and <span class="math inline">\(n_{+ j}\)</span> be the column totals.</p>
+<p>Define <span class="math inline">\(p_{ij} =\)</span> <span class="math inline">\(\frac{n_{ij}}{400}\)</span>, <span class="math inline">\(q_{i} =\)</span> <span class="math inline">\(\frac{n_{i +}}{400}\)</span> and <span class="math inline">\(r_{j} =\)</span> <span class="math inline">\(\frac{n_{+ j}}{400}\)</span>, where <span class="math inline">\(\sum_{j = 1}^{4}{\sum_{i = 1}^{3}p_{ij}} = 1\)</span>, <span class="math inline">\(\sum_{i = 1}^{3}q_{i} = 1\)</span> and <span class="math inline">\(\sum_{j = 1}^{4}r_{j} = 1\)</span>.</p>
+<p>Our null and alternative hypotheses are displayed below.</p>
+<p><span class="math display">\[H_{0}:\ p_{ij} = q_{i}r_{j}\]</span></p>
+<p>Tumour type classification and tumour site classification are statistically independent.</p>
+<p><span class="math display">\[H_{1}:\ p_{ij} \neq q_{i}r_{j}
+\]</span>Tumour type classification and tumour site classification are not statistically independent.</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="log-linear-test-melanoma-data.html#cb47-1" tabindex="-1"></a>mela <span class="ot">=</span> <span class="fu">read.table</span>(<span class="st">&quot;data/melanoma.txt&quot;</span>,<span class="at">stringsAsFactors=</span><span class="cn">TRUE</span>)</span>
+<span id="cb47-2"><a href="log-linear-test-melanoma-data.html#cb47-2" tabindex="-1"></a>out <span class="ot">=</span> <span class="fu">glm</span>(Count<span class="sc">~</span>Tumour<span class="sc">+</span>Site,<span class="at">family=</span>poisson,<span class="at">data=</span>mela); <span class="fu">summary</span>(out)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## glm(formula = Count ~ Tumour + Site, family = poisson, data = mela)
+## 
+## Coefficients:
+##             Estimate Std. Error z value Pr(&gt;|z|)    
+## (Intercept)   2.9554     0.1770  16.696  &lt; 2e-16 ***
+## TumourI       0.4990     0.2174   2.295   0.0217 *  
+## TumourN       1.3020     0.1934   6.731 1.68e-11 ***
+## TumourS       1.6940     0.1866   9.079  &lt; 2e-16 ***
+## SiteHN       -1.2010     0.1383  -8.683  &lt; 2e-16 ***
+## SiteT        -0.7571     0.1177  -6.431 1.27e-10 ***
+## ---
+## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1
+## 
+## (Dispersion parameter for poisson family taken to be 1)
+## 
+##     Null deviance: 295.203  on 11  degrees of freedom
+## Residual deviance:  51.795  on  6  degrees of freedom
+## AIC: 122.91
+## 
+## Number of Fisher Scoring iterations: 5</code></pre>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="log-linear-test-melanoma-data.html#cb49-1" tabindex="-1"></a>pval <span class="ot">=</span> <span class="dv">1</span><span class="sc">-</span><span class="fu">pchisq</span>(<span class="fu">deviance</span>(out),out<span class="sc">$</span>df.residual)</span></code></pre></div>
+<p><em>Figure 1 - Summary output of Poisson regression model with log link</em></p>
+<p>Our model produces the output shown in <em>Figure 1</em>.</p>
+<p>We use the residual deviance of 51.795 and a <span class="math inline">\(\chi_{df = 6}^{2}\)</span> distribution to obtain a p-value of <span class="math inline">\(2.0505 \times 10^{- 9}\)</span> which is far smaller than any typical significance level. Hence, we reject the null hypothesis and conclude that tumour type classification and tumour site classification are not statistically independent at the 5% significance level (or any other typical significance level).</p>
+</div>
+<div id="considering-tumour-type-as-a-response-variable-and-tumour-site-as-explanatory-variable" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Considering tumour type as a response variable and tumour site as explanatory variable<a href="log-linear-test-melanoma-data.html#considering-tumour-type-as-a-response-variable-and-tumour-site-as-explanatory-variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>If we consider tumour site (<em>Site</em>) as a covariate and tumour type (<em>Tumour</em>) as the response, we are assuming product multinomial sampling, <span class="math inline">\(\mathbf{N}_{i}\sim M_{4}(n_{i +},\mathbf{p}_{i})\)</span>, where <span class="math inline">\(\mathbf{p}_{i} = \left( p_{i1},\ldots,p_{i4} \right)^{&#39;}\)</span>, <span class="math inline">\(\mathbf{N} = \left( N_{i1},\ldots,N_{i4} \right)^{&#39;}\)</span> and <span class="math inline">\(\mathbf{n} = \left( n_{i1},\ldots,n_{i4} \right)^{&#39;}\)</span>.</p>
+<p>We still use the counts from <em>Table 1</em>, but the row totals are fixed (rather than the grand total). We want to test whether our data satisfies the homogeneity model for product multinomial sampling.</p>
+<p>Again, let us refer to the individual counts in <em>Table 1</em> as <span class="math inline">\(n_{ij}\)</span>.</p>
+<p>Define <span class="math inline">\(p_{ij} =\)</span> <span class="math inline">\(\frac{n_{ij}}{n_{i +}}\)</span> and <span class="math inline">\(p_{j} =\)</span> <span class="math inline">\(\frac{n_{+ j}}{400}\)</span>, where <span class="math inline">\(\sum_{j = 1}^{4}p_{ij} = 1\)</span> and <span class="math inline">\(\sum_{j = 1}^{4}p_{j} = 1\)</span>.</p>
+<p>Our null and alternative hypotheses are displayed below.</p>
+<p><span class="math display">\[H_{0}:\ p_{ij} = p_{j}\]</span></p>
+<p>The value of <span class="math inline">\(p_{ij}\)</span> does not depend on the row (<span class="math inline">\(i\)</span>).</p>
+<p><span class="math display">\[H_{1}:\ p_{ij} \neq p_{j}
+\]</span>The value of <span class="math inline">\(p_{ij}\)</span> does depend on the row (<span class="math inline">\(i\)</span>).</p>
+<p>We use the same p-value from earlier, <span class="math inline">\(2.0505 \times 10^{- 9}\)</span>, which is far smaller than any typical significance level. Hence, we reject the null hypothesis and conclude that the multinomial distributions for each level of tumour site (extremities, head and neck, and trunk) are not the same at the 5% significance level (or any other typical significance level). In other words, the value of <span class="math inline">\(p_{ij}\)</span> does depend on the row (<span class="math inline">\(i\)</span>) at any typical significance level.</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="generalised-linear-models-plasma-study.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="detailed-linear-regression-insurance-redlining.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/zhigenlin/stats/edit/master/02-Ch2c.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/zhigenlin/stats/blob/master/02-Ch2c.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

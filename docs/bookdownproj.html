@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Statistics</title>
+  <meta name="description" content="Statistics" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Statistics" />
+  
+  
+  
+
+<meta name="author" content="" />
+
+
+<meta name="date" content="2026-12-18" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Stats</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path=""><a href="#overview"><i class="fa fa-check"></i><b>1</b> Overview</a></li>
+<li class="chapter" data-level="2" data-path=""><a href="#petrol-price"><i class="fa fa-check"></i><b>2</b> Petrol price</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path=""><a href="#exploratory-data-analysis"><i class="fa fa-check"></i><b>2.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="2.2" data-path=""><a href="#converting-to-a-stationary-series"><i class="fa fa-check"></i><b>2.2</b> Converting to a stationary series</a></li>
+<li class="chapter" data-level="2.3" data-path=""><a href="#selecting-appropriate-arima-model"><i class="fa fa-check"></i><b>2.3</b> Selecting appropriate ARIMA model</a></li>
+<li class="chapter" data-level="2.4" data-path=""><a href="#choose-between-models-using-aic"><i class="fa fa-check"></i><b>2.4</b> Choose between models using AIC</a></li>
+<li class="chapter" data-level="2.5" data-path=""><a href="#diagnostic-tests-and-assessing-model-adequacy"><i class="fa fa-check"></i><b>2.5</b> Diagnostic tests and assessing model adequacy</a></li>
+<li class="chapter" data-level="2.6" data-path=""><a href="#references"><i class="fa fa-check"></i><b>2.6</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path=""><a href="#insurance-redlining"><i class="fa fa-check"></i><b>3</b> Insurance redlining</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path=""><a href="#introduction"><i class="fa fa-check"></i><b>3.1</b> Introduction</a></li>
+<li class="chapter" data-level="3.2" data-path=""><a href="#setting-up-the-data"><i class="fa fa-check"></i><b>3.2</b> Setting up the data</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path=""><a href="#the-observations"><i class="fa fa-check"></i><b>3.2.1</b> The observations</a></li>
+<li class="chapter" data-level="3.2.2" data-path=""><a href="#the-variables"><i class="fa fa-check"></i><b>3.2.2</b> The variables</a></li>
+</ul></li>
+<li class="chapter" data-level="3.3" data-path=""><a href="#standard-linear-model"><i class="fa fa-check"></i><b>3.3</b> Standard Linear Model</a>
+<ul>
+<li class="chapter" data-level="3.3.1" data-path=""><a href="#exploratory-data-analysis-1"><i class="fa fa-check"></i><b>3.3.1</b> Exploratory Data Analysis</a></li>
+<li class="chapter" data-level="3.3.2" data-path=""><a href="#variable-selection"><i class="fa fa-check"></i><b>3.3.2</b> Variable Selection</a></li>
+<li class="chapter" data-level="3.3.3" data-path=""><a href="#model-diagnostics"><i class="fa fa-check"></i><b>3.3.3</b> Model Diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="3.4" data-path=""><a href="#added-variable-plots-for-race-and-age"><i class="fa fa-check"></i><b>3.4</b> Added Variable Plots for Race and Age</a></li>
+<li class="chapter" data-level="3.5" data-path=""><a href="#conclusion"><i class="fa fa-check"></i><b>3.5</b> Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path=""><a href="#intro"><i class="fa fa-check"></i><b>4</b> Introduction</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path=""><a href="#initial-setup"><i class="fa fa-check"></i><b>4.1</b> Initial setup</a></li>
+<li class="chapter" data-level="4.2" data-path=""><a href="#order-selection"><i class="fa fa-check"></i><b>4.2</b> Order selection</a></li>
+<li class="chapter" data-level="4.3" data-path=""><a href="#prior-posterior"><i class="fa fa-check"></i><b>4.3</b> Prior and posterior distributions</a>
+<ul>
+<li class="chapter" data-level="4.3.1" data-path=""><a href="#sampling-model"><i class="fa fa-check"></i><b>4.3.1</b> Sampling model</a></li>
+<li class="chapter" data-level="4.3.2" data-path=""><a href="#priors"><i class="fa fa-check"></i><b>4.3.2</b> Priors</a></li>
+<li class="chapter" data-level="4.3.3" data-path=""><a href="#conditional-posteriors"><i class="fa fa-check"></i><b>4.3.3</b> Conditional posterior distributions</a></li>
+</ul></li>
+<li class="chapter" data-level="4.4" data-path=""><a href="#mcmc"><i class="fa fa-check"></i><b>4.4</b> Markov chain Monte Carlo algorithm</a></li>
+<li class="chapter" data-level="4.5" data-path=""><a href="#ppc"><i class="fa fa-check"></i><b>4.5</b> Posterior predictive checks</a></li>
+<li class="chapter" data-level="4.6" data-path=""><a href="#convergence"><i class="fa fa-check"></i><b>4.6</b> Convergence and posterior predictive checks</a>
+<ul>
+<li class="chapter" data-level="4.6.1" data-path=""><a href="#budapest"><i class="fa fa-check"></i><b>4.6.1</b> Budapest series</a></li>
+<li class="chapter" data-level="4.6.2" data-path=""><a href="#pest"><i class="fa fa-check"></i><b>4.6.2</b> Pest series</a></li>
+<li class="chapter" data-level="4.6.3" data-path=""><a href="#heves"><i class="fa fa-check"></i><b>4.6.3</b> Heves series</a></li>
+<li class="chapter" data-level="4.6.4" data-path=""><a href="#somogy"><i class="fa fa-check"></i><b>4.6.4</b> Somogy series</a></li>
+</ul></li>
+<li class="chapter" data-level="4.7" data-path=""><a href="#residual-checks"><i class="fa fa-check"></i><b>4.7</b> Residual checks and other non-Bayesian diagnostics</a></li>
+<li class="chapter" data-level="4.8" data-path=""><a href="#r-packages"><i class="fa fa-check"></i><b>4.8</b> R packages</a></li>
+<li class="chapter" data-level="4.9" data-path=""><a href="#reference-list"><i class="fa fa-check"></i><b>4.9</b> Reference List</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="header">
+<h1 class="title">Statistics</h1>
+<p class="author"><em></em></p>
+<p class="date"><em>2026-12-18</em></p>
+</div>
+<div id="overview" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">Chapter 1</span> Overview<a href="#overview" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>This website will feature some worked examples from different areas of statistics.</p>
+<p>You can also check out my larger articles on <a href="https://zhigenlin.com">my website</a>.</p>
+
+</div>
+<div id="petrol-price" class="section level1 hasAnchor" number="2">
+<h1><span class="header-section-number">Chapter 2</span> Petrol price<a href="#petrol-price" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Placeholder</p>
+<div id="exploratory-data-analysis" class="section level2 hasAnchor" number="2.1">
+<h2><span class="header-section-number">2.1</span> Exploratory data analysis<a href="#exploratory-data-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="converting-to-a-stationary-series" class="section level2 hasAnchor" number="2.2">
+<h2><span class="header-section-number">2.2</span> Converting to a stationary series<a href="#converting-to-a-stationary-series" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="selecting-appropriate-arima-model" class="section level2 hasAnchor" number="2.3">
+<h2><span class="header-section-number">2.3</span> Selecting appropriate ARIMA model<a href="#selecting-appropriate-arima-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="choose-between-models-using-aic" class="section level2 hasAnchor" number="2.4">
+<h2><span class="header-section-number">2.4</span> Choose between models using AIC<a href="#choose-between-models-using-aic" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="diagnostic-tests-and-assessing-model-adequacy" class="section level2 hasAnchor" number="2.5">
+<h2><span class="header-section-number">2.5</span> Diagnostic tests and assessing model adequacy<a href="#diagnostic-tests-and-assessing-model-adequacy" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="references" class="section level2 hasAnchor" number="2.6">
+<h2><span class="header-section-number">2.6</span> References<a href="#references" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+
+</div>
+</div>
+<div id="insurance-redlining" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Chapter 3</span> Insurance redlining<a href="#insurance-redlining" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Placeholder</p>
+<div id="introduction" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Introduction<a href="#introduction" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="setting-up-the-data" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Setting up the data<a href="#setting-up-the-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="the-observations" class="section level3 hasAnchor" number="3.2.1">
+<h3><span class="header-section-number">3.2.1</span> The observations<a href="#the-observations" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="the-variables" class="section level3 hasAnchor" number="3.2.2">
+<h3><span class="header-section-number">3.2.2</span> The variables<a href="#the-variables" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+</div>
+<div id="standard-linear-model" class="section level2 hasAnchor" number="3.3">
+<h2><span class="header-section-number">3.3</span> Standard Linear Model<a href="#standard-linear-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="exploratory-data-analysis-1" class="section level3 hasAnchor" number="3.3.1">
+<h3><span class="header-section-number">3.3.1</span> Exploratory Data Analysis<a href="#exploratory-data-analysis-1" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="variable-selection" class="section level3 hasAnchor" number="3.3.2">
+<h3><span class="header-section-number">3.3.2</span> Variable Selection<a href="#variable-selection" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="model-diagnostics" class="section level3 hasAnchor" number="3.3.3">
+<h3><span class="header-section-number">3.3.3</span> Model Diagnostics<a href="#model-diagnostics" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+</div>
+<div id="added-variable-plots-for-race-and-age" class="section level2 hasAnchor" number="3.4">
+<h2><span class="header-section-number">3.4</span> Added Variable Plots for Race and Age<a href="#added-variable-plots-for-race-and-age" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="conclusion" class="section level2 hasAnchor" number="3.5">
+<h2><span class="header-section-number">3.5</span> Conclusion<a href="#conclusion" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+
+</div>
+</div>
+<div id="intro" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">Chapter 4</span> Introduction<a href="#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Placeholder</p>
+<div id="initial-setup" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Initial setup<a href="#initial-setup" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="order-selection" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Order selection<a href="#order-selection" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="prior-posterior" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Prior and posterior distributions<a href="#prior-posterior" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="sampling-model" class="section level3 hasAnchor" number="4.3.1">
+<h3><span class="header-section-number">4.3.1</span> Sampling model<a href="#sampling-model" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="priors" class="section level3 hasAnchor" number="4.3.2">
+<h3><span class="header-section-number">4.3.2</span> Priors<a href="#priors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="conditional-posteriors" class="section level3 hasAnchor" number="4.3.3">
+<h3><span class="header-section-number">4.3.3</span> Conditional posterior distributions<a href="#conditional-posteriors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+</div>
+<div id="mcmc" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Markov chain Monte Carlo algorithm<a href="#mcmc" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="ppc" class="section level2 hasAnchor" number="4.5">
+<h2><span class="header-section-number">4.5</span> Posterior predictive checks<a href="#ppc" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="convergence" class="section level2 hasAnchor" number="4.6">
+<h2><span class="header-section-number">4.6</span> Convergence and posterior predictive checks<a href="#convergence" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="budapest" class="section level3 hasAnchor" number="4.6.1">
+<h3><span class="header-section-number">4.6.1</span> Budapest series<a href="#budapest" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="pest" class="section level3 hasAnchor" number="4.6.2">
+<h3><span class="header-section-number">4.6.2</span> Pest series<a href="#pest" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="heves" class="section level3 hasAnchor" number="4.6.3">
+<h3><span class="header-section-number">4.6.3</span> Heves series<a href="#heves" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+<div id="somogy" class="section level3 hasAnchor" number="4.6.4">
+<h3><span class="header-section-number">4.6.4</span> Somogy series<a href="#somogy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+</div>
+</div>
+<div id="residual-checks" class="section level2 hasAnchor" number="4.7">
+<h2><span class="header-section-number">4.7</span> Residual checks and other non-Bayesian diagnostics<a href="#residual-checks" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="r-packages" class="section level2 hasAnchor" number="4.8">
+<h2><span class="header-section-number">4.8</span> R packages<a href="#r-packages" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+</div>
+<div id="reference-list" class="section level2 hasAnchor" number="4.9">
+<h2><span class="header-section-number">4.9</span> Reference List<a href="#reference-list" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/zhigenlin/stats/edit/master/%s",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/zhigenlin/stats/blob/master/%s",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,70 @@
+# Log-linear test: Melanoma data
+
+This article has a corresponding [interactive app](https://zhigenlin.shinyapps.io/contingency/).
+
+Understanding the relationship between melanoma type and anatomical location is important for characterising patterns of disease presentation. This study investigates the association between tumour type and tumour site in a sample of 400 melanoma patients. Four tumour types were examined (Hutchinson’s melanotic freckle, superficial spreading melanoma, nodular and indeterminate) across three anatomical sites (head and neck, trunk and extremities). The data is shown in Table 1.
+
+| Site | Hutchinson's melanotic freckle | Indeterminate | Nodular | Superficial spreading melanoma |
+| :--- | :---: | :---: | :---: | :---: |
+| Extremities | 10 | 28 | 73 | 115 |
+| Head and Neck | 22 | 11 | 19 | 16 |
+| Trunk | 2 | 17 | 33 | 54 |
+
+*Table 1 – Count data for 400 melanoma patients*
+
+*Table 1* is a continency table, essentially a PivotTable in Excel where something has been inserted into the Columns field and the Values field are counts, i.e. cross-tabulation that aggregates only by counting. Poisson log-linear models apply to count data generally, with contingency tables being a common special case. In this particular scenario, Pearson's chi-square test of independence would also work. When there are three or more categorical variables of count data, the Poisson log-linear test used in this article will have to be used.
+
+To begin, let us assume $i = 1,2,3$ and $j = 1,2,3,4$, where $i$ corresponds to the number of rows in our contingency table and $j$ corresponds to the number of columns in our contingency table.
+
+## Considering both tumour type and tumour site as response variable
+
+In this model we assume we have conducted multinomial sampling, $\mathbf{N}\sim M_{3,4}(400,\mathbf{p})$, where $\mathbf{p} = \left( p_{11},\ldots,p_{14},p_{21},\ldots,p_{34} \right)^{'}$ and $\mathbf{N} = \left( N_{11},\ldots,N_{14},N_{21},\ldots,N_{34} \right)^{'}$.
+
+We consider both tumour type (*Tumour*) and tumour site (*Site*) as being response variables and the grand total number of patients is fixed at 400. We want to test whether our data satisfies the independence model for multinomial sampling.
+
+Define the counts in *Table 1* as $\mathbf{n} = \left( n_{11},\ldots,n_{14},n_{21},\ldots,n_{34} \right)^{'}$.
+
+Let us refer to the individual counts in this table as $n_{ij}$. Now let $n_{i +}$ be the row totals and $n_{+ j}$ be the column totals.
+
+Define $p_{ij} =$ $\frac{n_{ij}}{400}$, $q_{i} =$ $\frac{n_{i +}}{400}$ and $r_{j} =$ $\frac{n_{+ j}}{400}$, where $\sum_{j = 1}^{4}{\sum_{i = 1}^{3}p_{ij}} = 1$, $\sum_{i = 1}^{3}q_{i} = 1$ and $\sum_{j = 1}^{4}r_{j} = 1$.
+
+Our null and alternative hypotheses are displayed below.
+
+$$H_{0}:\ p_{ij} = q_{i}r_{j}$$
+
+Tumour type classification and tumour site classification are statistically independent.
+
+$$H_{1}:\ p_{ij} \neq q_{i}r_{j}
+$$Tumour type classification and tumour site classification are not statistically independent.
+
+```{r}
+mela = read.table("data/melanoma.txt",stringsAsFactors=TRUE)
+out = glm(Count~Tumour+Site,family=poisson,data=mela); summary(out)
+pval = 1-pchisq(deviance(out),out$df.residual)
+```
+*Figure 1 - Summary output of Poisson regression model with log link*
+
+Our model produces the output shown in *Figure 1*.
+
+We use the residual deviance of 51.795 and a $\chi_{df = 6}^{2}$ distribution to obtain a p-value of $2.0505 \times 10^{- 9}$ which is far smaller than any typical significance level. Hence, we reject the null hypothesis and conclude that tumour type classification and tumour site classification are not statistically independent at the 5% significance level (or any other typical significance level).
+
+## Considering tumour type as a response variable and tumour site as explanatory variable
+
+If we consider tumour site (*Site*) as a covariate and tumour type (*Tumour*) as the response, we are assuming product multinomial sampling, $\mathbf{N}_{i}\sim M_{4}(n_{i +},\mathbf{p}_{i})$, where $\mathbf{p}_{i} = \left( p_{i1},\ldots,p_{i4} \right)^{'}$, $\mathbf{N} = \left( N_{i1},\ldots,N_{i4} \right)^{'}$ and $\mathbf{n} = \left( n_{i1},\ldots,n_{i4} \right)^{'}$.
+
+We still use the counts from *Table 1*, but the row totals are fixed (rather than the grand total). We want to test whether our data satisfies the homogeneity model for product multinomial sampling.
+
+Again, let us refer to the individual counts in *Table 1* as $n_{ij}$.
+
+Define $p_{ij} =$ $\frac{n_{ij}}{n_{i +}}$ and $p_{j} =$ $\frac{n_{+ j}}{400}$, where $\sum_{j = 1}^{4}p_{ij} = 1$ and $\sum_{j = 1}^{4}p_{j} = 1$.
+
+Our null and alternative hypotheses are displayed below.
+
+$$H_{0}:\ p_{ij} = p_{j}$$
+
+The value of $p_{ij}$ does not depend on the row ($i$).
+
+$$H_{1}:\ p_{ij} \neq p_{j}
+$$The value of $p_{ij}$ does depend on the row ($i$).
+
+We use the same p-value from earlier, $2.0505 \times 10^{- 9}$, which is far smaller than any typical significance level. Hence, we reject the null hypothesis and conclude that the multinomial distributions for each level of tumour site (extremities, head and neck, and trunk) are not the same at the 5% significance level (or any other typical significance level). In other words, the value of $p_{ij}$ does depend on the row ($i$) at any typical significance level.
