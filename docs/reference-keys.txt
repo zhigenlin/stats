@@ -45,6 +45,7 @@ comparison-of-three-models
 log-linear-test-melanoma-data
 considering-both-tumour-type-and-tumour-site-as-response-variable
 considering-tumour-type-as-a-response-variable-and-tumour-site-as-explanatory-variable
+extreme-value-theory-insurance-claims
 detailed-linear-regression-insurance-redlining
 introduction
 setting-up-the-data

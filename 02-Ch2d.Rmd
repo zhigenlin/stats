@@ -1,0 +1,113 @@
+# Extreme value theory: Insurance claims
+
+In this article, we will study some insurane claim data. In particular, for data exceeding a threshold of the upper 97th percentile of the data, we will fit a Generalised Pareto Distribution.
+
+$$
+f(y) = \frac{1}{\beta} \left( 1 + \frac{\xi y}{\beta} \right)^{-1/\xi - 1}
+$$
+
+
+```{r}
+library(fExtremes)
+
+ins.data <- read.csv("data/claims.csv",header=F)
+x<-ins.data[,1]
+u<-quantile(x,0.97)
+te<-x[x>u]-u
+
+fMLE<-function(params) {
+  f<-dgpd(te,xi=params[2],mu=0,beta=params[1])
+  lnf<-log(f)
+  sum(-lnf)
+}
+
+MLE<-optim(c(3000,0.5),fMLE)
+MLE$convergence # want convergence=0
+round(MLE$par,2) # beta, xi
+```
+We obtained the convergence value of 0 we wanted, and determined:
+
+$$
+\beta \approx 67195.65, \xi \approx 0.47.
+$$
+
+The fit appears to take the right shape, although it tends to hit the right corners of the vertical histogram bars in the histogram (Figure 1). The CDF fit appears reasonable for the most part.
+
+```{r}
+hist(te, freq=FALSE, xlab="Threshold Exceedances", main="Histogram versus Fitted GPD Distribution")
+x<-seq(0,max(te)+100000) 
+beta<-MLE$par[1]; xi<- MLE$par[2] 
+GPD <- dgpd(x,xi=xi,mu=0,beta=beta)
+lines(x[-1],GPD[-1],col="red",lwd=2)
+legend("topright", legend=c("Fitted GPD Distribution"),col=c("red"),lwd=2)
+
+```
+```{r}
+plot(ecdf(te), xlab="Threshold Exceedances", main="Empirical CDF versus CDF of Fitted GPD Distribution")
+cdfGPD <- pgpd(x,xi=xi,mu=0,beta=beta)
+lines(x,cdfGPD,col="red",lwd=2)
+legend("bottomright", legend=c("Empirical CDF", "CDF of Fitted GPD Distribution"), col=c("black", "red"),lwd=1:2)
+
+```
+*Figure 1 - Histogram and CDF of the empirical threshold exceedances*
+
+We proceed to check whether the fit is reasonable using the chi-square goodness-of-fit test.
+
+Our null hypothesis is that the threshold exceedances follow a generalised Pareto distribution, while the alternative hypothesis is that they do not follow a generalised Pareto distribution.
+
+The table below (Table 1) indicates the results for the observed and expected counts in 30 equal-count bins. I have chosen 30 equal-count bins because it is not too large, which would detract from interpretability, and it is not too small, which may bias us towards not rejecting the null hypothesis for the Chi-square test statistic. Note the the upper bin boundary for the final row is infinity.
+
+In the code below, the Chi-square test statistic evaluates to 61667.4, while the associated p-value is 0 (or so small that R cannot distinguish the value from 0). Hence, at any typical significance level, we would reject the null hypothesis and conclude that the generalised Pareto distribution is not a good fit for the threshold exceedances data.
+
+```{r}
+x = ins.data[,1]
+n.bins=30
+bin<-NULL; bin[1]<-0
+for(i in 1:(n.bins-1)){
+  bin[i+1]<-qgpd(i/n.bins,xi=xi,mu=0,beta=beta)
+}
+
+Exp<-length(x)/n.bins
+
+Obs<-NULL; 
+for(i in 1:(n.bins-1)){
+  Obs[i]<-length(x[x>=bin[i] & x<bin[i+1]])}
+Obs[n.bins]<-length(x)-sum(Obs[1:(n.bins-1)])
+Expected = rep(Exp,n.bins)
+individual.chisq = (Obs-Exp)^2/Exp
+(table = data.frame(1:30,bin,Obs,Expected,individual.chisq))
+
+```
+*Table of chi-square statistics shown in Table 1*
+
+The first plot below (Figure 2) shows the individual contribution to the Chi-square statistic according to the bin number. We can see that the by far the worst fit is in the first bin (threshold exceedances between about $0 to $2296). The first bin contributes about 88% of the overall Chi-square statistic, while the 12th bin contributes about 19%. No other bin contributes more than 5% of the overall statistic.
+
+From the second plot, the best fit occurs at bins 4 and 5. Bin 5 (threshold exceedances between about $9943 to $12786) is the best fit with only about a 13-count difference between the observed and expected frequency. The contribution of that bin is only about 0.001% to the overall statistic.
+
+
+```{r}
+plot(1:30,individual.chisq,main="Individual Contribution to Chi-square Statistic",xlab="Bin",ylab="Contribution")
+
+```
+```{r}
+plot(1:30,log(individual.chisq),main="Logged Individual Contribution to Chi-square Statistic",xlab="Bin",ylab="Logged contribution")
+```
+*Figure 2 - Individual and logged contributions to Chi-square statistic*
+
+
+```{r}
+#Chi-square test statistic
+(X2<-sum((Obs-Exp)^2/Exp))
+
+# fit of bins
+max(individual.chisq)/X2
+max(individual.chisq[-1])/X2
+(individual.chisq[5])/X2*100
+Obs[5]-Exp
+
+#p value
+n.parameters = 2
+1-pchisq(X2,df=(n.bins-1-n.parameters))
+
+```
+
