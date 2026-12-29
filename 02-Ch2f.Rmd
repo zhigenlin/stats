@@ -1,0 +1,128 @@
+# Experimental design examples
+
+Note: all models are fixed effects models unless otherwise specified (as a random effects model).
+
+Assume:
+
+$$\sum\tau_{i} = 0,\ \sum\beta_{j} = 0$$
+
+## Completely Randomised Design
+
+$y_{ij} = \mu + \tau_{i} + \epsilon_{ij}$,
+
+where $i = 1,2,3$, $j = 1,\ldots,6$, and $\epsilon_{ij}\ \sim\ N(0,\sigma^{2})$ iid. $i$ and $j$ subscript terms refer to the treatment groups and observations respectively.
+
+![](images/media/image1.jpg){width="4.041666666666667in" height="0.9479166666666666in"}
+
+Hypothesis:
+
+$${H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}$$
+
+The p-value for *drug* is greater than 0.05, so we do not reject $H_{0}$ at the 5% significance level. We conclude that, for a completely randomised design (CRD), there is insufficient evidence to show that there is a difference between the cultured cell responses for the drug treatment groups at the 5% significance level.
+
+## Randomised complete block design
+
+$y_{ij} = \mu + \tau_{i} + \beta_{j} + \epsilon_{ij}$,
+
+where $i = 1,2,3$, $j = 1,\ldots,6$, and $\epsilon_{ij}\ \sim\ N(0,\sigma^{2})$ iid. $i$ and $j$ subscript terms refer to the treatment groups and observations respectively.
+
+![](images/media/image2.jpg){width="3.9166666666666665in" height="1.15625in"}
+
+Hypothesis:
+
+$${H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}$$
+
+The p-value for *drug* is less than 0.05, so we reject $H_{0}$ at the 5% significance level. We conclude that, for a randomised complete block design (RCBD), there is a difference between the cultured cell responses of at least one of the pairs of drug treatment groups at the 5% significance level.
+
+## Two sample independent t-test
+
+We note that the ratio of the variance for the Current Formulation over the variance of the Proposed Formulation is about 1.57. Since this is less than the number of treatment groups of 2, we can move forward in the question assuming equal variances.
+
+Assuming we are sampling from two independent normal populations with equal variances, we can use the two-sample independent t-test. Note that this test involves calculating a pooled variance.
+
+Hypothesis:
+
+$${H_{0}:\mu_{Current} = \mu_{Proposed}
+}{H_{1}:\mu_{Current} < \mu_{Proposed}}$$
+
+![](images/media/image3.jpg){width="3.6354166666666665in" height="0.9375in"}
+
+The p-value for the one-tailed test at the 5% significance level is simply half of the reported p-value, so the relevant p-value is 0.1884. Hence, we do not reject $H_{0}$ at the 5% significance level. We conclude that, assuming we are sampling from two independent normal populations with equal variances, there is insufficient evidence to show that the mean deflection temperature under load for the proposed formulation exceeds that of the current formulation.
+
+## Uncentred two sample independent t-test
+
+In the calculations, the deflection temperatures for the Current Formulation values have been increased by 2.5. The p-value for the one-tailed test at the 5% significance level is simply half of the reported p-value, so the relevant p-value is 0.3462. Hence, we do not reject $H_{0}$ at the 5% significance level. We conclude that there is insufficient evidence to show that the mean deflection temperature under load for the new formulation exceeds that of the current formulation by at least 2.5 degrees F.
+
+## Random effects model
+
+Our random effects model is
+
+$y_{ij} = \mu + \tau_{i} + \epsilon_{ij}$,
+
+where $i = 1,\ldots,5$, $j = 1,\ldots,5$, $\tau_{i}\ \sim\ N(0,\sigma_{\tau}^{2})$ iid, and $\epsilon_{ij}\ \sim\ N(0,\sigma^{2})$ iid. $i$ and $j$ subscript terms refer to the batch number and observations respectively. In addition, the $\tau_{i}$ and $\epsilon_{ij}$ are independent.
+
+![](images/media/image4.jpg){width="4.270833333333333in" height="0.9375in"}
+
+Hypothesis:
+
+$${H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3} = \tau_{4} = \tau_{5}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}$$
+
+The p-value for *batch* is less than 0.05, so we reject $H_{0}$ at the 5% significance level. We conclude that, assuming a random effects model, there is significant variation in calcium content from batch to batch.
+
+### Why
+
+The reason we should model this data as random effects is because we are selecting only five batches from a much larger population of batches. Rather than having specific levels in mind for our material, we acknowledge an infinite number of possible levels for the material and we have chosen five of these levels at random. We want to check whether the population of effects of levels of the materials are different in a statistical sense.
+
+### Components of variance
+
+Directly from the output, the variance of the $\epsilon_{ij}$ is given by
+
+${\hat{\sigma}}^{2} \cong 0.004380$.
+
+The variance of the $\tau_{i}$ is given by
+
+$${{\hat{\sigma}}_{\tau}^{2} = \frac{MS_{materials} - MS_{E}}{number\ of\ observations}
+}{\cong \frac{0.024244 - 0.004380}{5}
+}$$$= 0.0039728$.
+
+## Factorial model
+
+We perform a two-way ANOVA with interaction term for this 3^2^ factorial experiment.
+
+$y_{ij} = \mu + \tau_{i} + \beta_{j} + (\tau\beta)_{ij} + \epsilon_{ijk}$,
+
+where $i = 1,2,3$, $j = 1,2,3$, $k = 1,2$ and $\epsilon_{ijk}\ \sim\ N(0,\sigma^{2})$ iid. $i$, $j$ and $k$ subscript terms refer to the hardwood concentration groups, pressure groups and observations (replications) respectively.
+
+![](images/media/image5.jpg){width="5.083333333333333in" height="1.2708333333333333in"}
+
+### Part 1: Significance of interaction term
+
+Hypothesis:
+
+$${H_{0}:(\tau\beta)_{11} = (\tau\beta)_{12} = \ldots = (\tau\beta)_{33} = 0
+}{H_{1}:At\ least\ one\ of\ the\ (\tau\beta)_{ij}\ are\ not\ zero.}$$
+
+The p-value for the interaction term is greater than 0.05, so we do not reject $H_{0}$ at the 5% significance level. We conclude that, assuming a 3^2^ factorial experiment, there is insufficient evidence to show that hardwood concentration and pressure vary together to help explain strength of paper for the treatment groups at the 5% significance level.
+
+We may consider removing the interaction terms, but this is often not done in two-way ANOVA.
+
+### Part 2: Significance of $\mathbf{\tau}_{\mathbf{i}}$
+
+Hypothesis:
+
+$${H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}$$
+
+The p-value for *concentration* is less than 0.05, so we reject $H_{0}$ at the 5% significance level. We conclude that, assuming a 3^2^ factorial experiment, there is a difference between the strength of paper for at least one of the pairs of hardwood concentration groups at the 5% significance level. The paper company can now appreciate that hardwood concentration is a relevant variable that they can adjust for their product.
+
+### Part 3: Significance of $\mathbf{\beta}_{\mathbf{j}}$
+
+Hypothesis:
+
+$${H_{0}:\ \beta_{1} = \beta_{2} = \beta_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \beta_{j}\ are\ not\ equal.}$$
+
+The p-value for *pressure* is less than 0.05, so we reject $H_{0}$ at the 5% significance level. We conclude that, assuming a 3^2^ factorial experiment, there is a difference between the strength of paper for at least one of the pairs of pressure treatment groups at the 5% significance level.

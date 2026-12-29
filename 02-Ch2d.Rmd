@@ -1,6 +1,6 @@
 # Extreme value theory: Insurance claims
 
-In this article, we will study some insurane claim data. In particular, for data exceeding a threshold of the upper 97th percentile of the data, we will fit a Generalised Pareto Distribution.
+In this article, we will study some insurance claim data. In particular, for data exceeding a threshold of the upper 97th percentile of the data, we will fit a Generalised Pareto Distribution.
 
 $$
 f(y) = \frac{1}{\beta} \left( 1 + \frac{\xi y}{\beta} \right)^{-1/\xi - 1}

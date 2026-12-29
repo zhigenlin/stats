@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 7 Experimental design examples | Statistics</title>
+  <meta name="description" content="Chapter 7 Experimental design examples | Statistics" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 7 Experimental design examples | Statistics" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 7 Experimental design examples | Statistics" />
+  
+  
+  
+
+<meta name="author" content="" />
+
+
+<meta name="date" content="2026-12-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="random-matrix-theory-pedestrian-trajectories.html"/>
+<link rel="next" href="detailed-linear-regression-insurance-redlining.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">Stats</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Overview</a></li>
+<li class="chapter" data-level="2" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html"><i class="fa fa-check"></i><b>2</b> Time series: Petrol price</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#exploratory-data-analysis"><i class="fa fa-check"></i><b>2.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="2.2" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#converting-to-a-stationary-series"><i class="fa fa-check"></i><b>2.2</b> Converting to a stationary series</a></li>
+<li class="chapter" data-level="2.3" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#selecting-appropriate-arima-model"><i class="fa fa-check"></i><b>2.3</b> Selecting appropriate ARIMA model</a></li>
+<li class="chapter" data-level="2.4" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#choose-between-models-using-aic"><i class="fa fa-check"></i><b>2.4</b> Choose between models using AIC</a></li>
+<li class="chapter" data-level="2.5" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#diagnostic-tests-and-assessing-model-adequacy"><i class="fa fa-check"></i><b>2.5</b> Diagnostic tests and assessing model adequacy</a></li>
+<li class="chapter" data-level="2.6" data-path="time-series-petrol-price.html"><a href="time-series-petrol-price.html#references"><i class="fa fa-check"></i><b>2.6</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html"><i class="fa fa-check"></i><b>3</b> Generalised linear models: Plasma study</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-a-logarithmic-link-function"><i class="fa fa-check"></i><b>3.1</b> Gamma error distribution with a logarithmic link function</a></li>
+<li class="chapter" data-level="3.2" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#normal-error-distribution-with-an-identity-link-function"><i class="fa fa-check"></i><b>3.2</b> Normal error distribution with an identity link function</a></li>
+<li class="chapter" data-level="3.3" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#gamma-error-distribution-with-an-identity-link-function"><i class="fa fa-check"></i><b>3.3</b> Gamma error distribution with an identity link function</a></li>
+<li class="chapter" data-level="3.4" data-path="generalised-linear-models-plasma-study.html"><a href="generalised-linear-models-plasma-study.html#comparison-of-three-models"><i class="fa fa-check"></i><b>3.4</b> Comparison of three models</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html"><i class="fa fa-check"></i><b>4</b> Log-linear test: Melanoma data</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html#considering-both-tumour-type-and-tumour-site-as-response-variable"><i class="fa fa-check"></i><b>4.1</b> Considering both tumour type and tumour site as response variable</a></li>
+<li class="chapter" data-level="4.2" data-path="log-linear-test-melanoma-data.html"><a href="log-linear-test-melanoma-data.html#considering-tumour-type-as-a-response-variable-and-tumour-site-as-explanatory-variable"><i class="fa fa-check"></i><b>4.2</b> Considering tumour type as a response variable and tumour site as explanatory variable</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="extreme-value-theory-insurance-claims.html"><a href="extreme-value-theory-insurance-claims.html"><i class="fa fa-check"></i><b>5</b> Extreme value theory: Insurance claims</a></li>
+<li class="chapter" data-level="6" data-path="random-matrix-theory-pedestrian-trajectories.html"><a href="random-matrix-theory-pedestrian-trajectories.html"><i class="fa fa-check"></i><b>6</b> Random matrix theory: Pedestrian trajectories</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="random-matrix-theory-pedestrian-trajectories.html"><a href="random-matrix-theory-pedestrian-trajectories.html#measurement-noise"><i class="fa fa-check"></i><b>6.1</b> Measurement noise</a></li>
+<li class="chapter" data-level="6.2" data-path="random-matrix-theory-pedestrian-trajectories.html"><a href="random-matrix-theory-pedestrian-trajectories.html#d_0-is-1-metre-case"><i class="fa fa-check"></i><b>6.2</b> <span class="math inline">\(d_0\)</span> is 1 metre case</a></li>
+<li class="chapter" data-level="6.3" data-path="random-matrix-theory-pedestrian-trajectories.html"><a href="random-matrix-theory-pedestrian-trajectories.html#d_0-is-5-metre-case"><i class="fa fa-check"></i><b>6.3</b> <span class="math inline">\(d_0\)</span> is 5 metre case</a></li>
+<li class="chapter" data-level="6.4" data-path="random-matrix-theory-pedestrian-trajectories.html"><a href="random-matrix-theory-pedestrian-trajectories.html#references-1"><i class="fa fa-check"></i><b>6.4</b> References</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html"><i class="fa fa-check"></i><b>7</b> Experimental design examples</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#completely-randomised-design"><i class="fa fa-check"></i><b>7.1</b> Completely Randomised Design</a></li>
+<li class="chapter" data-level="7.2" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#randomised-complete-block-design"><i class="fa fa-check"></i><b>7.2</b> Randomised complete block design</a></li>
+<li class="chapter" data-level="7.3" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#two-sample-independent-t-test"><i class="fa fa-check"></i><b>7.3</b> Two sample independent t-test</a></li>
+<li class="chapter" data-level="7.4" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#uncentred-two-sample-independent-t-test"><i class="fa fa-check"></i><b>7.4</b> Uncentred two sample independent t-test</a></li>
+<li class="chapter" data-level="7.5" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#random-effects-model"><i class="fa fa-check"></i><b>7.5</b> Random effects model</a>
+<ul>
+<li class="chapter" data-level="7.5.1" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#why"><i class="fa fa-check"></i><b>7.5.1</b> Why</a></li>
+<li class="chapter" data-level="7.5.2" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#components-of-variance"><i class="fa fa-check"></i><b>7.5.2</b> Components of variance</a></li>
+</ul></li>
+<li class="chapter" data-level="7.6" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#factorial-model"><i class="fa fa-check"></i><b>7.6</b> Factorial model</a>
+<ul>
+<li class="chapter" data-level="7.6.1" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#part-1-significance-of-interaction-term"><i class="fa fa-check"></i><b>7.6.1</b> Part 1: Significance of interaction term</a></li>
+<li class="chapter" data-level="7.6.2" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#part-2-significance-of-mathbftau_mathbfi"><i class="fa fa-check"></i><b>7.6.2</b> Part 2: Significance of <span class="math inline">\(\mathbf{\tau}_{\mathbf{i}}\)</span></a></li>
+<li class="chapter" data-level="7.6.3" data-path="experimental-design-examples.html"><a href="experimental-design-examples.html#part-3-significance-of-mathbfbeta_mathbfj"><i class="fa fa-check"></i><b>7.6.3</b> Part 3: Significance of <span class="math inline">\(\mathbf{\beta}_{\mathbf{j}}\)</span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html"><i class="fa fa-check"></i><b>8</b> Detailed linear regression: Insurance redlining</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#introduction"><i class="fa fa-check"></i><b>8.1</b> Introduction</a></li>
+<li class="chapter" data-level="8.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#setting-up-the-data"><i class="fa fa-check"></i><b>8.2</b> Setting up the data</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#the-observations"><i class="fa fa-check"></i><b>8.2.1</b> The observations</a></li>
+<li class="chapter" data-level="8.2.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#the-variables"><i class="fa fa-check"></i><b>8.2.2</b> The variables</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#standard-linear-model"><i class="fa fa-check"></i><b>8.3</b> Standard Linear Model</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#exploratory-data-analysis-1"><i class="fa fa-check"></i><b>8.3.1</b> Exploratory Data Analysis</a></li>
+<li class="chapter" data-level="8.3.2" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#variable-selection"><i class="fa fa-check"></i><b>8.3.2</b> Variable Selection</a></li>
+<li class="chapter" data-level="8.3.3" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#model-diagnostics"><i class="fa fa-check"></i><b>8.3.3</b> Model Diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#added-variable-plots-for-race-and-age"><i class="fa fa-check"></i><b>8.4</b> Added Variable Plots for Race and Age</a></li>
+<li class="chapter" data-level="8.5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#conclusion"><i class="fa fa-check"></i><b>8.5</b> Conclusion</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>9</b> Detailed time series: Chickenpox time series project</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="intro.html"><a href="intro.html#eda"><i class="fa fa-check"></i><b>9.1</b> Exploratory data analysis</a></li>
+<li class="chapter" data-level="9.2" data-path="intro.html"><a href="intro.html#methodology"><i class="fa fa-check"></i><b>9.2</b> Methodology</a>
+<ul>
+<li class="chapter" data-level="9.2.1" data-path="intro.html"><a href="intro.html#initial-setup"><i class="fa fa-check"></i><b>9.2.1</b> Initial setup</a></li>
+<li class="chapter" data-level="9.2.2" data-path="intro.html"><a href="intro.html#order-selection"><i class="fa fa-check"></i><b>9.2.2</b> Order selection</a></li>
+<li class="chapter" data-level="9.2.3" data-path="intro.html"><a href="intro.html#prior-posterior"><i class="fa fa-check"></i><b>9.2.3</b> Prior and posterior distributions</a></li>
+<li class="chapter" data-level="9.2.4" data-path="intro.html"><a href="intro.html#mcmc"><i class="fa fa-check"></i><b>9.2.4</b> Markov chain Monte Carlo algorithm</a></li>
+<li class="chapter" data-level="9.2.5" data-path="intro.html"><a href="intro.html#ppc"><i class="fa fa-check"></i><b>9.2.5</b> Posterior predictive checks</a></li>
+</ul></li>
+<li class="chapter" data-level="9.3" data-path="intro.html"><a href="intro.html#results"><i class="fa fa-check"></i><b>9.3</b> Results</a>
+<ul>
+<li class="chapter" data-level="9.3.1" data-path="intro.html"><a href="intro.html#convergence"><i class="fa fa-check"></i><b>9.3.1</b> Convergence and posterior predictive checks</a></li>
+<li class="chapter" data-level="9.3.2" data-path="intro.html"><a href="intro.html#residual-checks"><i class="fa fa-check"></i><b>9.3.2</b> Residual checks and other non-Bayesian diagnostics</a></li>
+</ul></li>
+<li class="chapter" data-level="9.4" data-path="intro.html"><a href="intro.html#discussion"><i class="fa fa-check"></i><b>9.4</b> Discussion</a></li>
+<li class="chapter" data-level="9.5" data-path="detailed-linear-regression-insurance-redlining.html"><a href="detailed-linear-regression-insurance-redlining.html#conclusion"><i class="fa fa-check"></i><b>9.5</b> Conclusion</a></li>
+<li class="chapter" data-level="9.6" data-path="intro.html"><a href="intro.html#appendices"><i class="fa fa-check"></i><b>9.6</b> Appendices</a>
+<ul>
+<li class="chapter" data-level="9.6.1" data-path="intro.html"><a href="intro.html#r-packages"><i class="fa fa-check"></i><b>9.6.1</b> R packages</a></li>
+<li class="chapter" data-level="9.6.2" data-path="intro.html"><a href="intro.html#reference-list"><i class="fa fa-check"></i><b>9.6.2</b> Reference List</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Statistics</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="experimental-design-examples" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">Chapter 7</span> Experimental design examples<a href="experimental-design-examples.html#experimental-design-examples" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Note: all models are fixed effects models unless otherwise specified (as a random effects model).</p>
+<p>Assume:</p>
+<p><span class="math display">\[\sum\tau_{i} = 0,\ \sum\beta_{j} = 0\]</span></p>
+<div id="completely-randomised-design" class="section level2 hasAnchor" number="7.1">
+<h2><span class="header-section-number">7.1</span> Completely Randomised Design<a href="experimental-design-examples.html#completely-randomised-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math inline">\(y_{ij} = \mu + \tau_{i} + \epsilon_{ij}\)</span>,</p>
+<p>where <span class="math inline">\(i = 1,2,3\)</span>, <span class="math inline">\(j = 1,\ldots,6\)</span>, and <span class="math inline">\(\epsilon_{ij}\ \sim\ N(0,\sigma^{2})\)</span> iid. <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> subscript terms refer to the treatment groups and observations respectively.</p>
+<p><img src="images/media/image1.jpg" style="width:4.04167in;height:0.94792in" /></p>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}\]</span></p>
+<p>The p-value for <em>drug</em> is greater than 0.05, so we do not reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, for a completely randomised design (CRD), there is insufficient evidence to show that there is a difference between the cultured cell responses for the drug treatment groups at the 5% significance level.</p>
+</div>
+<div id="randomised-complete-block-design" class="section level2 hasAnchor" number="7.2">
+<h2><span class="header-section-number">7.2</span> Randomised complete block design<a href="experimental-design-examples.html#randomised-complete-block-design" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><span class="math inline">\(y_{ij} = \mu + \tau_{i} + \beta_{j} + \epsilon_{ij}\)</span>,</p>
+<p>where <span class="math inline">\(i = 1,2,3\)</span>, <span class="math inline">\(j = 1,\ldots,6\)</span>, and <span class="math inline">\(\epsilon_{ij}\ \sim\ N(0,\sigma^{2})\)</span> iid. <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> subscript terms refer to the treatment groups and observations respectively.</p>
+<p><img src="images/media/image2.jpg" style="width:3.91667in;height:1.15625in" /></p>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}\]</span></p>
+<p>The p-value for <em>drug</em> is less than 0.05, so we reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, for a randomised complete block design (RCBD), there is a difference between the cultured cell responses of at least one of the pairs of drug treatment groups at the 5% significance level.</p>
+</div>
+<div id="two-sample-independent-t-test" class="section level2 hasAnchor" number="7.3">
+<h2><span class="header-section-number">7.3</span> Two sample independent t-test<a href="experimental-design-examples.html#two-sample-independent-t-test" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>We note that the ratio of the variance for the Current Formulation over the variance of the Proposed Formulation is about 1.57. Since this is less than the number of treatment groups of 2, we can move forward in the question assuming equal variances.</p>
+<p>Assuming we are sampling from two independent normal populations with equal variances, we can use the two-sample independent t-test. Note that this test involves calculating a pooled variance.</p>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:\mu_{Current} = \mu_{Proposed}
+}{H_{1}:\mu_{Current} &lt; \mu_{Proposed}}\]</span></p>
+<p><img src="images/media/image3.jpg" style="width:3.63542in;height:0.9375in" /></p>
+<p>The p-value for the one-tailed test at the 5% significance level is simply half of the reported p-value, so the relevant p-value is 0.1884. Hence, we do not reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, assuming we are sampling from two independent normal populations with equal variances, there is insufficient evidence to show that the mean deflection temperature under load for the proposed formulation exceeds that of the current formulation.</p>
+</div>
+<div id="uncentred-two-sample-independent-t-test" class="section level2 hasAnchor" number="7.4">
+<h2><span class="header-section-number">7.4</span> Uncentred two sample independent t-test<a href="experimental-design-examples.html#uncentred-two-sample-independent-t-test" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In the calculations, the deflection temperatures for the Current Formulation values have been increased by 2.5. The p-value for the one-tailed test at the 5% significance level is simply half of the reported p-value, so the relevant p-value is 0.3462. Hence, we do not reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that there is insufficient evidence to show that the mean deflection temperature under load for the new formulation exceeds that of the current formulation by at least 2.5 degrees F.</p>
+</div>
+<div id="random-effects-model" class="section level2 hasAnchor" number="7.5">
+<h2><span class="header-section-number">7.5</span> Random effects model<a href="experimental-design-examples.html#random-effects-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Our random effects model is</p>
+<p><span class="math inline">\(y_{ij} = \mu + \tau_{i} + \epsilon_{ij}\)</span>,</p>
+<p>where <span class="math inline">\(i = 1,\ldots,5\)</span>, <span class="math inline">\(j = 1,\ldots,5\)</span>, <span class="math inline">\(\tau_{i}\ \sim\ N(0,\sigma_{\tau}^{2})\)</span> iid, and <span class="math inline">\(\epsilon_{ij}\ \sim\ N(0,\sigma^{2})\)</span> iid. <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> subscript terms refer to the batch number and observations respectively. In addition, the <span class="math inline">\(\tau_{i}\)</span> and <span class="math inline">\(\epsilon_{ij}\)</span> are independent.</p>
+<p><img src="images/media/image4.jpg" style="width:4.27083in;height:0.9375in" /></p>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3} = \tau_{4} = \tau_{5}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}\]</span></p>
+<p>The p-value for <em>batch</em> is less than 0.05, so we reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, assuming a random effects model, there is significant variation in calcium content from batch to batch.</p>
+<div id="why" class="section level3 hasAnchor" number="7.5.1">
+<h3><span class="header-section-number">7.5.1</span> Why<a href="experimental-design-examples.html#why" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The reason we should model this data as random effects is because we are selecting only five batches from a much larger population of batches. Rather than having specific levels in mind for our material, we acknowledge an infinite number of possible levels for the material and we have chosen five of these levels at random. We want to check whether the population of effects of levels of the materials are different in a statistical sense.</p>
+</div>
+<div id="components-of-variance" class="section level3 hasAnchor" number="7.5.2">
+<h3><span class="header-section-number">7.5.2</span> Components of variance<a href="experimental-design-examples.html#components-of-variance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Directly from the output, the variance of the <span class="math inline">\(\epsilon_{ij}\)</span> is given by</p>
+<p><span class="math inline">\({\hat{\sigma}}^{2} \cong 0.004380\)</span>.</p>
+<p>The variance of the <span class="math inline">\(\tau_{i}\)</span> is given by</p>
+<p><span class="math display">\[{{\hat{\sigma}}_{\tau}^{2} = \frac{MS_{materials} - MS_{E}}{number\ of\ observations}
+}{\cong \frac{0.024244 - 0.004380}{5}
+}\]</span><span class="math inline">\(= 0.0039728\)</span>.</p>
+</div>
+</div>
+<div id="factorial-model" class="section level2 hasAnchor" number="7.6">
+<h2><span class="header-section-number">7.6</span> Factorial model<a href="experimental-design-examples.html#factorial-model" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>We perform a two-way ANOVA with interaction term for this 3<sup>2</sup> factorial experiment.</p>
+<p><span class="math inline">\(y_{ij} = \mu + \tau_{i} + \beta_{j} + (\tau\beta)_{ij} + \epsilon_{ijk}\)</span>,</p>
+<p>where <span class="math inline">\(i = 1,2,3\)</span>, <span class="math inline">\(j = 1,2,3\)</span>, <span class="math inline">\(k = 1,2\)</span> and <span class="math inline">\(\epsilon_{ijk}\ \sim\ N(0,\sigma^{2})\)</span> iid. <span class="math inline">\(i\)</span>, <span class="math inline">\(j\)</span> and <span class="math inline">\(k\)</span> subscript terms refer to the hardwood concentration groups, pressure groups and observations (replications) respectively.</p>
+<p><img src="images/media/image5.jpg" style="width:5.08333in;height:1.27083in" /></p>
+<div id="part-1-significance-of-interaction-term" class="section level3 hasAnchor" number="7.6.1">
+<h3><span class="header-section-number">7.6.1</span> Part 1: Significance of interaction term<a href="experimental-design-examples.html#part-1-significance-of-interaction-term" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:(\tau\beta)_{11} = (\tau\beta)_{12} = \ldots = (\tau\beta)_{33} = 0
+}{H_{1}:At\ least\ one\ of\ the\ (\tau\beta)_{ij}\ are\ not\ zero.}\]</span></p>
+<p>The p-value for the interaction term is greater than 0.05, so we do not reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, assuming a 3<sup>2</sup> factorial experiment, there is insufficient evidence to show that hardwood concentration and pressure vary together to help explain strength of paper for the treatment groups at the 5% significance level.</p>
+<p>We may consider removing the interaction terms, but this is often not done in two-way ANOVA.</p>
+</div>
+<div id="part-2-significance-of-mathbftau_mathbfi" class="section level3 hasAnchor" number="7.6.2">
+<h3><span class="header-section-number">7.6.2</span> Part 2: Significance of <span class="math inline">\(\mathbf{\tau}_{\mathbf{i}}\)</span><a href="experimental-design-examples.html#part-2-significance-of-mathbftau_mathbfi" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:\ \tau_{1} = \tau_{2} = \tau_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \tau_{i}\ are\ not\ equal.}\]</span></p>
+<p>The p-value for <em>concentration</em> is less than 0.05, so we reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, assuming a 3<sup>2</sup> factorial experiment, there is a difference between the strength of paper for at least one of the pairs of hardwood concentration groups at the 5% significance level. The paper company can now appreciate that hardwood concentration is a relevant variable that they can adjust for their product.</p>
+</div>
+<div id="part-3-significance-of-mathbfbeta_mathbfj" class="section level3 hasAnchor" number="7.6.3">
+<h3><span class="header-section-number">7.6.3</span> Part 3: Significance of <span class="math inline">\(\mathbf{\beta}_{\mathbf{j}}\)</span><a href="experimental-design-examples.html#part-3-significance-of-mathbfbeta_mathbfj" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Hypothesis:</p>
+<p><span class="math display">\[{H_{0}:\ \beta_{1} = \beta_{2} = \beta_{3}
+}{H_{1}:At\ least\ one\ of\ the\ \beta_{j}\ are\ not\ equal.}\]</span></p>
+<p>The p-value for <em>pressure</em> is less than 0.05, so we reject <span class="math inline">\(H_{0}\)</span> at the 5% significance level. We conclude that, assuming a 3<sup>2</sup> factorial experiment, there is a difference between the strength of paper for at least one of the pairs of pressure treatment groups at the 5% significance level.</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="random-matrix-theory-pedestrian-trajectories.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="detailed-linear-regression-insurance-redlining.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/zhigenlin/stats/edit/master/02-Ch2f.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": "https://github.com/zhigenlin/stats/blob/master/02-Ch2f.Rmd",
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

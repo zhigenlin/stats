@@ -1,0 +1,505 @@
+# Random matrix theory: Pedestrian trajectories
+
+Ranacher et al. (2016) showed that GPS measurement error causes distances to be overestimated on average, with the size of the bias depending on the error's autocorrelation (C). In high-frequency pedestrian trajectories, they found this error to be strongly autocorrelated in space and time. We attempt to replicate their pedestrian findings.
+
+We are often interested in the quantity d(P,Q), the total incremental distance between P and Q. This is calculated as the sum of the Euclidean distances between each ‘adjacent’ 2-dimensional position observation (where the positions are possibly altered by a noise term).
+
+```{r}
+X = read.table("data/path.txt",header=T)
+x = X[,1]
+y = X[,2]
+
+plot(x,y,type='l',main="Movement Path")
+
+distances = numeric(length(x)-1)
+for (i in 1:length(distances)) {
+  distances[i] = sqrt((x[i+1]-x[i])^2+(y[i+1]-y[i])^2)
+}
+(total.dist = sum(distances))
+```
+*Figure 1 - Movement path*
+
+Looking at Figure 1, the total incremental distance between P and Q is roughly 220.48 units of length. As mentioned in the introduction to this question, this total incremental distance is calculated as the sum of the Euclidean distances between each ‘adjacent’ 2-dimensional position.
+
+## Measurement noise
+We will now proceed with a simulation study where we will add measurement noise to the movement data.
+
+Take $\sigma$ in the range from 1 to 50,000, counting up by 100s. The total incremental distance of the path is plotted below.
+
+```{r}
+sigma1 = seq(1,50000,100)
+
+set.seed(1)
+
+path.lengths = numeric(length(sigma1))
+library(mvtnorm)
+
+for (j in 1:length(sigma1)) {
+  
+  covariance = diag(2)*sigma1[j]
+  
+  noise = rmvnorm(n=length(x), mean=c(0,0), sigma=covariance)
+  new.path = X + noise
+  
+  x = new.path[,1]; y = new.path[,2]
+  distance.path = numeric(length(x)-1)
+  for (i in 1:length(distance.path)) {
+    distance.path[i] = sqrt((x[i+1]-x[i])^2+(y[i+1]-y[i])^2)
+  }
+  path.lengths[j] = sum(distance.path)
+
+}
+
+plot(sigma1,path.lengths,type='l',ylab='d(P,Q)',xlab=expression(sigma),main=expression(paste("Total Incremental Distance as a Function of ", sigma)))
+legend("topleft",c("Least squares","Lowess"),lty=c(1,1),col=c('red','blue'), lwd=c(1,1))
+abline(lm(path.lengths~sigma1),col='red')
+lines(lowess(sigma1,path.lengths),col='blue')
+```
+*Figure 2 - Simulation with errors*
+
+It is clear from Figure 2 that d(P,Q) generally increases as we increase $\sigma$, although it is not as strong a linear relationship as $\sigma$ gets larger and larger. The plot also experiences a kind of jaggedness which is a result of stochastic variation of a rather small sample of 100 pairs of noise values from the multivariate normal distribution.
+
+## $d_0$ is 1 metre case
+The approach taken in the first experiment mentioned by Ranachera, Brunauer and Trutschnig, et al. (2016) is designed to capture movements parallel to one axis, while keeping all other axes constant. In other words, if measurement error were ignored, only one coordinate would change by $\pm 1$ while all other coordinates would stay constant.
+
+Let $p$ be the number of dimensions. Call the coordinates $X_{i,j}$, where $i = 1, \ldots, p$ refers to a particular axis, $j = 1, 2$ refers to the initial and subsequent position respectively. Assume we are increasing the $X_1$ coordinate by 1. Hence, the Euclidean distance, including the measurement errors $\epsilon_{i,j}$, can be calculated as
+
+$$
+\begin{aligned}
+d^m &= \sqrt{\left(X_{1,2} + \epsilon_{1,2} - (X_{1,1} + \epsilon_{1,1})\right)^2 + \left(X_{2,2} + \epsilon_{2,2} - (X_{2,1} + \epsilon_{1,2})\right)^2 + \cdots + \left(X_{p,2} + \epsilon_{p,2} - (X_{p,1} + \epsilon_{p,1})\right)^2} \\
+&= \sqrt{\left(1 + \epsilon_{1,2} - \epsilon_{1,1}\right)^2 + \left(\epsilon_{2,2} - \epsilon_{1,2}\right)^2 + \cdots + \left(\epsilon_{p,2} - \epsilon_{p,1}\right)^2}.
+\end{aligned}
+$$
+
+Note that since differences are squared, it does not matter whether we are moving away from the origin versus towards the origin. Assume that we can perform the walk without having to backtrack.
+
+For the measurement errors, we are told in Ranachera, Brunauer and Trutschnig, et al. (2016) that both measurement error has temporal autocorrelation. We first simulate the measurement error by drawing from a multivariate normal distribution with mean 3, as this is a typical value for the measurement error given (William J. Hughes Technical Center, 2013, as cited in Ranachera, Brunauer and Trutschnig, et al., 2016). We then simulate temporal autocorrelation by drawing subsequent errors from a multivariate normal distribution, but with the means centred at the previous measurement error (for that particular coordinate) respectively.
+
+We also set the covariance (off-diagonal) terms in the covariance matrix to 0.8. This makes sense since if a GPS is measuring someone’s position incorrectly, it has no reason to bias any particular direction, so it would tend to incorrectly measure all directions equally.
+
+For example, the temporal autocorrelation makes the errors look like what we see in Figure 3.
+
+```{r}
+# parameter fittings
+normal.params = matrix(0,4,2)
+
+d.0 = 1
+
+set.seed(1)
+
+dimension = 2
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+plot(errors[,1],type='l',xlab="Position number", ylab="Error in x-coordinate",main="Autocorrelation in Horizontal Coordinate Errors")
+```
+*Figure 3 - Autocorrelation in Horizontal Coordinate Errors*
+
+
+Using the method described, we reproduce the left hand side of Figure 6 in Ranachera, Brunauer and Trutschnig, et al. (p.327, 2016). For simplicity, we take 1,000 measurements at each dimension.
+
+```{r}
+# ===================================
+# d0 = 1, p = 2
+# ===================================
+positions.m = errors
+positions.m[1,]=positions.m[1,]+1 # move one unit
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=1m, p=2")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[1,] = params$estimate
+
+```
+
+```{r}
+# ===================================
+# d0 = 1, p = 10
+# ===================================
+set.seed(1)
+
+dimension = 10
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+1 # move one unit
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=1m, p=10")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[2,] = params$estimate
+
+
+```
+
+```{r}
+# ===================================
+# d0 = 1, p = 50
+# ===================================
+set.seed(1)
+
+dimension = 50
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+1 # move one unit
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=1m, p=50")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[3,] = params$estimate
+```
+
+```{r}
+# ===================================
+# d0 = 1, p = 100
+# ===================================
+set.seed(1)
+
+dimension = 100
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+1 # move one unit
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=1m, p=100")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[4,] = params$estimate
+```
+*Figure 4 - Overestimation results for d_0=1m*
+
+```{r}
+normal.table = normal.params
+normal.table[,2] = (normal.table[,2])^2
+normal.table = as.data.frame(normal.table)
+normal.table$p = c(2,10,50,100)
+colnames(normal.table)[1:2] = c("Mean of normal distribution fit","
+Variance of normal distribution fit")
+normal.table = normal.table[,c(3,1,2)]
+normal.table
+```
+The main point of Ranachera, Brunauer and Trutschnig, et al. (2016) comes across, which is that there are virtually no outlying observations.
+
+Note that the normal fit does not appear to be good for our attempted reproduction, but the general idea regarding the mean and variance is clear. Both the mean and variance increase as we increase the number of dimensions, which is a consequence of the form of
+
+$$
+d^m = \sqrt{\left(1 + \epsilon_{1,2} - \epsilon_{1,1}\right)^2 + \left(\epsilon_{2,2} - \epsilon_{2,1}\right)^2 + \cdots + \left(\epsilon_{p,2} - \epsilon_{p,1}\right)^2}.
+$$
+
+An increasing number of dimensions, $p$, clearly leads to an increase in the number of squared terms under the square root. This will obviously increase the mean value of $d^m$, but variance will also propagate and increase.
+
+```{r}
+normal.params[,2]=normal.params[,2]^2 # variance, not sd
+dimensions = c(2,10,50,100)
+plot(dimensions,normal.params[,1],col='blue',ylim=c(0,20),xlab="p",ylab="Fitted parameters",main=expression(paste("Fitted Normal Parameters against Dimension for ","d"[0],"=1m")))
+points(dimensions,normal.params[,2],col='red')
+legend("topleft",c("Mean","Variance"),pch=c(1,1),col=c('blue','red'))
+abline(lm(normal.params[,1]~dimensions),lty=2,col='blue')
+abline(lm(normal.params[,2]~dimensions),lty=2,col='red')
+```
+*Figure 5 - Fitted normal parameters for d_0=1m*
+
+In Figure 5, the relationship is between the dimension and each fitted parameter respectively is clearly positive, as indicated in the plot above, which includes linear fittings.
+
+## $d_0$ is 5 metre case
+
+
+Assume each hypercube is still of length 10 metres but we only take measurements every 5 metres. Let us still assume we take 1,000 measurements for each dimension of interest.
+
+Calculations are as before, but instead of a 1 unit change in a certain direction, it is now a 5 unit change, i.e.
+
+$$
+\begin{aligned}
+d^m &= \sqrt{\left(X_{1,2} + \epsilon_{1,2} - (X_{1,1} + \epsilon_{1,1})\right)^2 + \left(X_{2,2} + \epsilon_{2,2} - (X_{2,1} + \epsilon_{2,1})\right)^2 + \cdots + \left(X_{p,2} + \epsilon_{p,2} - (X_{p,1} + \epsilon_{p,1})\right)^2} \\
+&= \sqrt{\left(5 + \epsilon_{1,2} - \epsilon_{1,1}\right)^2 + \left(\epsilon_{2,2} - \epsilon_{2,1}\right)^2 + \cdots + \left(\epsilon_{p,2} - \epsilon_{p,1}\right)^2}.
+\end{aligned}
+$$
+
+Using the method described, we reproduce the right hand side of Figure 6 in Ranachera, Brunauer and Trutschnig, et al. (p.327, 2016), which is also our Figure 6 below.
+
+```{r}
+# parameter fittings
+normal.params = matrix(0,4,2)
+
+d.0 = 5
+
+# ===================================
+# d0 = 5, p = 2
+# ===================================
+set.seed(1)
+
+dimension = 2
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+plot(errors[,1],type='l',xlab="Position number", ylab="Error in x-coordinate",main="Autocorrelation in Horizontal Coordinate Errors")
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+5 # move five units
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=5m, p=2")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[1,] = params$estimate
+```
+```{r}
+# ===================================
+# d0 = 5, p = 10
+# ===================================
+set.seed(1)
+
+dimension = 10
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+5 # move five units
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=5m, p=10")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[2,] = params$estimate
+
+```
+```{r}
+# ===================================
+# d0 = 5, p = 50
+# ===================================
+set.seed(1)
+
+dimension = 50
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+5 # move five units
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=5m, p=50")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[3,] = params$estimate
+```
+
+```{r}
+# ===================================
+# d0 = 5, p = 100
+# ===================================
+set.seed(1)
+
+dimension = 100
+R95 = 3; covxy = 0.8
+covariance = matrix(rep(0.8,dimension^2),dimension,dimension); diag(covariance) = rep(1,dimension)
+n = 1000
+library(mvtnorm)
+errors = matrix(0,n,dimension); errors[1,] = rmvnorm(n=1, mean=rep(R95,dimension), sigma=covariance)
+for (i in 2:n) {
+  errors[i,] = rmvnorm(n=1, mean=errors[(i-1),], sigma=covariance)
+}
+
+positions.m = errors
+positions.m[1,]=positions.m[1,]+5 # move five units
+
+d.m = numeric(dim(positions.m)[1]-1)
+
+# calculate Euclidean distance
+for (i in 1:length(d.m)) {
+  for (j in 1:(dim(positions.m)[2])) { # add contribution of each dimension
+    d.m[i] = d.m[i] + (positions.m[i+1,j]-positions.m[i,j])^2
+  }
+  d.m[i] = sqrt(d.m[i])
+}
+
+differences = d.m-rep(d.0,n-1)
+hist = hist(differences,breaks=50,ylab="No. of observations",xlab=expression(paste("d"^"m","-","d"[0]," [m]")),main=expression(paste("Overestimation of distance for ","d"[0],"=5m, p=100")))
+params = fitdistrplus::fitdist(differences, "norm")
+x.norm = seq(min(differences),max(differences),0.01)
+y.norm = diff(hist$mids[1:2])*length(differences)*dnorm(x.norm,params$estimate[1],params$estimate[2])
+lines(x.norm,y.norm,lty=2,col='red')
+rounding=2;legend("topright",paste("N( mean = ",round(params$estimate[1],rounding),", var = ",round((params$estimate[2]^2),rounding),")"),lty=c(2),col=c('red'), lwd=c(1))
+
+normal.params[4,] = params$estimate
+```
+*Figure 6 - Overestimation results for d_0=5m*
+```{r}
+normal.table = normal.params
+normal.table[,2] = (normal.table[,2])^2
+normal.table = as.data.frame(normal.table)
+normal.table$p = c(2,10,50,100)
+colnames(normal.table)[1:2] = c("Mean of normal distribution fit","
+Variance of normal distribution fit")
+normal.table = normal.table[,c(3,1,2)]
+normal.table
+```
+
+
+Again, the main point of Ranachera, Brunauer and Trutschnig, et al. (2016) comes across, which is that there are few outlying observations.
+
+Note that the normal fit does not appear to be good for our attempted reproduction, but the general idea regarding the mean and variance is still clear. We see both the mean and variance increase as we increase the number of dimensions, as expected. The variance of the normal fit is quite similar to the $d_0=1$ case. The means are considerably lower, which is likely a result of starting off our errors at a base mean of 3. This is in line with the findings that the overestimations are larger in magnitude in Ranachera, Brunauer and Trutschnig, et al. (2016).
+
+```{r}
+normal.params[,2]=normal.params[,2]^2 # variance, not sd
+dimensions = c(2,10,50,100)
+plot(dimensions,normal.params[,1],col='blue',ylim=c(-10,20),xlab="p",ylab="Fitted parameters",main=expression(paste("Fitted Normal Parameters against Dimension for ","d"[0],"=5m")))
+points(dimensions,normal.params[,2],col='red')
+legend("topleft",c("Mean","Variance"),pch=c(1,1),col=c('blue','red'))
+abline(lm(normal.params[,1]~dimensions),lty=2,col='blue')
+abline(lm(normal.params[,2]~dimensions),lty=2,col='red')
+```
+*Figure 7 - Fitted normal parameters for d_0=5m*
+
+In Figure 7, the relationship is between the dimension and each fitted parameter respectively is clearly positive, as before.
+
+## References
+
+Ranachera, Brunauer, Trutschnig, Van der Spek, and Reich (2016). *Why GPS makes distances bigger than they are.* International Journal of Geographical Information Science. Vol 30, No 2, 316-333.
