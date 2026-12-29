@@ -12,7 +12,7 @@ $y_{ij} = \mu + \tau_{i} + \epsilon_{ij}$,
 
 where $i = 1,2,3$, $j = 1,\ldots,6$, and $\epsilon_{ij}\ \sim\ N(0,\sigma^{2})$ iid. $i$ and $j$ subscript terms refer to the treatment groups and observations respectively.
 
-![](images/media/image1.jpg){width="4.041666666666667in" height="0.9479166666666666in"}
+![](images/media/image1.jpg){width="4.85in" height="1.137in"}
 
 Hypothesis:
 
@@ -27,7 +27,7 @@ $y_{ij} = \mu + \tau_{i} + \beta_{j} + \epsilon_{ij}$,
 
 where $i = 1,2,3$, $j = 1,\ldots,6$, and $\epsilon_{ij}\ \sim\ N(0,\sigma^{2})$ iid. $i$ and $j$ subscript terms refer to the treatment groups and observations respectively.
 
-![](images/media/image2.jpg){width="3.9166666666666665in" height="1.15625in"}
+![](images/media/image2.jpg){width="4.7in" height="1.387in"}
 
 Hypothesis:
 
@@ -47,7 +47,7 @@ Hypothesis:
 $${H_{0}:\mu_{Current} = \mu_{Proposed}
 }{H_{1}:\mu_{Current} < \mu_{Proposed}}$$
 
-![](images/media/image3.jpg){width="3.6354166666666665in" height="0.9375in"}
+![](images/media/image3.jpg){width="4.362in" height="1.125in"}
 
 The p-value for the one-tailed test at the 5% significance level is simply half of the reported p-value, so the relevant p-value is 0.1884. Hence, we do not reject $H_{0}$ at the 5% significance level. We conclude that, assuming we are sampling from two independent normal populations with equal variances, there is insufficient evidence to show that the mean deflection temperature under load for the proposed formulation exceeds that of the current formulation.
 
@@ -63,7 +63,7 @@ $y_{ij} = \mu + \tau_{i} + \epsilon_{ij}$,
 
 where $i = 1,\ldots,5$, $j = 1,\ldots,5$, $\tau_{i}\ \sim\ N(0,\sigma_{\tau}^{2})$ iid, and $\epsilon_{ij}\ \sim\ N(0,\sigma^{2})$ iid. $i$ and $j$ subscript terms refer to the batch number and observations respectively. In addition, the $\tau_{i}$ and $\epsilon_{ij}$ are independent.
 
-![](images/media/image4.jpg){width="4.270833333333333in" height="0.9375in"}
+![](images/media/image4.jpg){width="5.125in" height="1.125in"}
 
 Hypothesis:
 
@@ -96,7 +96,7 @@ $y_{ij} = \mu + \tau_{i} + \beta_{j} + (\tau\beta)_{ij} + \epsilon_{ijk}$,
 
 where $i = 1,2,3$, $j = 1,2,3$, $k = 1,2$ and $\epsilon_{ijk}\ \sim\ N(0,\sigma^{2})$ iid. $i$, $j$ and $k$ subscript terms refer to the hardwood concentration groups, pressure groups and observations (replications) respectively.
 
-![](images/media/image5.jpg){width="5.083333333333333in" height="1.2708333333333333in"}
+![](images/media/image5.jpg){width="6.1in" height="1.525in"}
 
 ### Part 1: Significance of interaction term
 
